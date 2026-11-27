@@ -1,0 +1,28 @@
+# LiveFloLife — The Shrouder Brothers
+
+> Central Florida real estate team of two brothers, Justin and Nicholas (Nick) Shrouder, brokered by Avanti Way Realty. They help people buy and sell homes in Kissimmee, St. Cloud, Orlando, Lake Nona, Winter Garden, Clermont. This site has no property search; it introduces the team and connects visitors with them.
+
+## Key facts
+- Team: Justin Shrouder (Broker Associate, FL Lic. #BK3318523) and Nicholas Shrouder (Sales Associate, FL Lic. #SL3325360)
+- Brokerage: Avanti Way Realty, 7726 Winegard Road, Orlando, FL 32809
+- Phone: (407) 803-4049 · Justin direct: 407-690-4917
+- Email: homes@liveflolife.com
+- Rating: 5.0 out of 5 from 40 reviews on RateMyAgent
+- Track record: over $100M in homes sold; listings average 8,543 views
+- Areas served: Kissimmee, St. Cloud, Orlando, Lake Nona, Winter Garden, Clermont (Central Florida)
+
+## Pages
+- [Home](https://razilue.github.io/liveflolife-site/)
+- [Get to Know Us — videos and bios](https://razilue.github.io/liveflolife-site/about/)
+- [Buyers](https://razilue.github.io/liveflolife-site/buyers/)
+- [Sellers](https://razilue.github.io/liveflolife-site/sellers/)
+- [Home value request](https://razilue.github.io/liveflolife-site/home-valuation/)
+- [Areas](https://razilue.github.io/liveflolife-site/our-areas/)
+- [Kissimmee, FL](https://razilue.github.io/liveflolife-site/our-areas/kissimmee/)
+- [St. Cloud, FL](https://razilue.github.io/liveflolife-site/our-areas/st-cloud/)
+- [Orlando, FL](https://razilue.github.io/liveflolife-site/our-areas/orlando/)
+- [Lake Nona, FL](https://razilue.github.io/liveflolife-site/our-areas/lake-nona/)
+- [Winter Garden, FL](https://razilue.github.io/liveflolife-site/our-areas/winter-garden/)
+- [Clermont, FL](https://razilue.github.io/liveflolife-site/our-areas/clermont/)
+- [Client reviews](https://razilue.github.io/liveflolife-site/testimonials/)
+- [Contact](https://razilue.github.io/liveflolife-site/contact/)
