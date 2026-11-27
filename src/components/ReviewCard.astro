@@ -1,0 +1,17 @@
+---
+import Icon from './Icon.astro';
+import { reviewer, type Review } from '../data/reviews';
+interface Props { review: Review; clamp?: boolean }
+const { review: r, clamp } = Astro.props;
+---
+<figure class:list={['review', { clamp }]} data-role={r.role.toLowerCase()} data-nick={r.nick ? 'true' : 'false'}>
+  <div class="stars" role="img" aria-label="5 out of 5 stars">
+    {[1, 2, 3, 4, 5].map(() => <Icon name="star" />)}
+  </div>
+  <h3>{r.headline}</h3>
+  <blockquote>{r.text}</blockquote>
+  <figcaption>
+    <span><b>{reviewer(r)}</b><span class="meta">{r.role} · {r.city} · {r.when}</span></span>
+    <span class="src">RateMyAgent</span>
+  </figcaption>
+</figure>

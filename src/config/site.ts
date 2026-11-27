@@ -1,0 +1,52 @@
+// Every business fact and compliance string lives here, so it is written the
+// same way everywhere (header, footer, contact page, JSON-LD, llms.txt).
+
+export const site = {
+  name: 'LiveFloLife',
+  team: 'The Shrouder Brothers',
+  fullName: 'LiveFloLife — The Shrouder Brothers',
+  tagline: 'Central Florida real estate',
+  phone: '(407) 803-4049',
+  phoneHref: 'tel:+14078034049',
+  smsHref: 'sms:+14078034049',
+  email: 'homes@liveflolife.com',
+  brokerage: 'Avanti Way Realty', // may need to become "Avanti Way Realty LLC" — confirm with Avanti
+  office: {
+    street: '7726 Winegard Road',
+    city: 'Orlando',
+    region: 'FL',
+    postal: '32809',
+  },
+  people: {
+    justin: {
+      name: 'Justin Shrouder',
+      title: 'Broker Associate',
+      license: 'BK3318523',
+      phone: '407-690-4917',
+      phoneHref: 'tel:+14076904917',
+      email: 'justin@liveflolife.com',
+    },
+    nick: {
+      name: 'Nicholas Shrouder',
+      short: 'Nick',
+      title: 'Sales Associate',
+      license: 'SL3325360',
+      phone: '(407) 803-4049',
+      phoneHref: 'tel:+14078034049',
+      email: 'nicholas@liveflolife.com',
+    },
+  },
+  social: {
+    facebook: 'https://www.facebook.com/ShrouderBrothers/',
+    instagram: 'https://www.instagram.com/theshrouderbrothers/',
+    youtube: 'https://www.youtube.com/channel/UCt3RWrPtyYVIugj0SXzXlRQ',
+    ratemyagent: 'https://www.ratemyagent.com/real-estate-agent/justin-shrouder-b13fg7/sales/reviews',
+  },
+  rating: { value: 5.0, count: 40, source: 'RateMyAgent' },
+  // Optional: a form backend URL (Formspree, Cloudflare function, etc.).
+  // When empty, the forms fall back to opening the visitor's email app.
+  formEndpoint: import.meta.env.PUBLIC_FORM_ENDPOINT || '',
+  year: 2026,
+};
+
+export const officeLine = `${site.office.street}, ${site.office.city}, ${site.office.region} ${site.office.postal}`;

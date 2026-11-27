@@ -1,0 +1,18 @@
+---
+export type QA = { q: string; a: string };
+interface Props { title: string; items: QA[]; light?: boolean }
+const { title, items, light } = Astro.props;
+---
+<section class:list={['section', { light }]}>
+  <div class="wrap split">
+    <h2 class="h h2" set:html={title}></h2>
+    <div class="faq">
+      {items.map((it, i) => (
+        <details open={i === 0}>
+          <summary>{it.q}</summary>
+          <p>{it.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

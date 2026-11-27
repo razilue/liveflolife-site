@@ -1,0 +1,12 @@
+# Cloudflare Pages 301 redirects (production on liveflolife.com).
+# GitHub Pages ignores this file and uses the generated redirect pages instead.
+/properties/*            /buyers/      301
+/perfect-home-finder/    /buyers/      301
+/buyers-guide/           /buyers/      301
+/sellers-guide/          /sellers/     301
+/mortgage-calculator/    /buyers/      301
+/blog/*                  /             301
+/blog/                   /             301
+
+# --- Old blog posts (122, root-level slugs). Add one line per post, e.g.:
+# /rent-buy-home/        /buyers/      301

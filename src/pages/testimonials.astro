@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import ReviewCard from '../components/ReviewCard.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../config/site';
+import { reviews, buyerReviews, sellerReviews, reviewer } from '../data/reviews';
+
+const nickCount = reviews.filter((r) => r.nick).length;
+const reviewLd = {
+  '@context': 'https://schema.org', '@type': 'RealEstateAgent', name: site.fullName,
+  aggregateRating: { '@type': 'AggregateRating', ratingValue: site.rating.value, reviewCount: site.rating.count, bestRating: 5 },
+  review: reviews.map((r) => ({ '@type': 'Review', name: r.headline, reviewBody: r.text, author: { '@type': 'Person', name: reviewer(r) }, reviewRating: { '@type': 'Rating', ratingValue: 5, bestRating: 5 }, publisher: { '@type': 'Organization', name: 'RateMyAgent' } })),
+};
+---
+<Base title="Client Reviews | The Shrouder Brothers, LiveFloLife" description={`5.0 stars from ${site.rating.count} verified reviews on RateMyAgent. Read what Central Florida buyers and sellers say about working with Justin and Nick Shrouder.`} active="reviews" jsonld={[reviewLd]} breadcrumb={[{ name: 'Reviews', path: '/testimonials/' }]} cta={{ title: 'Ready to be our next review?' }}>
+  <section class="hero">
+    <div class="wrap split center">
+      <div>
+        <p class="eyebrow">Reviews</p>
+        <h1 class="h h1" style="margin-top:16px">Don’t take<br /><span class="hl">our word for it.</span></h1>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;gap:10px">
+        <div class="rating-box">
+          <span class="big">5.0</span>
+          <span class="stars" role="img" aria-label="5 out of 5 stars">{[1,2,3,4,5].map(() => <Icon name="star" />)}</span>
+        </div>
+        <p style="margin:0;color:var(--text-dark-2)">from <strong style="color:#fff">{site.rating.count} verified reviews</strong> on RateMyAgent — every one of them five stars.</p>
+        <a href={site.social.ratemyagent} rel="noopener" style="font-weight:600;min-height:44px;display:inline-flex;align-items:center">See LiveFloLife on RateMyAgent →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="chips" role="group" aria-label="Filter reviews">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">All ({reviews.length})</button>
+        <button type="button" class="chip" data-filter="seller" aria-pressed="false">Sellers ({sellerReviews.length})</button>
+        <button type="button" class="chip" data-filter="buyer" aria-pressed="false">Buyers ({buyerReviews.length})</button>
+        <button type="button" class="chip" data-filter="nick" aria-pressed="false">Both brothers ({nickCount})</button>
+      </div>
+      <div class="grid grid-3" style="margin-top:24px;align-items:start">
+        {reviews.map((r) => <ReviewCard review={r} />)}
+      </div>
+      <p class="muted" style="font-size:13px;margin-top:24px">Reviews are verbatim from RateMyAgent. Dates are as shown on RateMyAgent in November 2026.</p>
+    </div>
+  </section>
+</Base>

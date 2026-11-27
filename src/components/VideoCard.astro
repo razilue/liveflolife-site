@@ -1,0 +1,18 @@
+---
+// A poster card that opens the shared video dialog (see Base.astro).
+import Icon from './Icon.astro';
+import { media } from '../lib/url';
+import type { Video } from '../data/videos';
+interface Props { video: Video; title: string; sub?: string; alt: string; eager?: boolean }
+const { video, title, sub, alt, eager } = Astro.props;
+---
+<button type="button" class="video-card" data-play
+  data-src={media(`video/${video.file}`)} data-poster={media(`video/${video.poster}`)}
+  data-yt={video.youtube ?? ''} data-title={title}
+  aria-label={`Play video: ${title}${sub ? `, ${sub}` : ''}`}>
+  <img src={media(`video/${video.poster}`)} alt={alt} width="1280" height="720" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} />
+  <span class="vc-meta">
+    <span class="play"><Icon name="play" /></span>
+    <span><span class="vc-title">{title}</span>{sub && <span class="vc-sub">{sub}</span>}</span>
+  </span>
+</button>

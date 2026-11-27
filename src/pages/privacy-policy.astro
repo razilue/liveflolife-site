@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, officeLine } from '../config/site';
+---
+<Base title="Privacy Policy | LiveFloLife" description="How LiveFloLife — The Shrouder Brothers handles the information you share through this website." cta={false} breadcrumb={[{ name: 'Privacy Policy', path: '/privacy-policy/' }]}>
+  <section class="hero">
+    <div class="wrap" style="max-width:820px">
+      <p class="eyebrow">Privacy</p>
+      <h1 class="h h1" style="margin-top:16px">Privacy policy</h1>
+      <p class="placeholder" style="margin-top:24px">Draft — needs legal review before launch.</p>
+      <div style="color:var(--text-dark);font-size:17px">
+        <h2 class="h h3" style="margin-top:36px">Information you give us</h2>
+        <p>When you use a form on this site we receive the details you enter — such as your name, phone number, email, property address and message — so we can respond to you.</p>
+        <h2 class="h h3" style="margin-top:28px">How we contact you</h2>
+        <p>If you tick the consent box, we may contact you by call, email and text about your enquiry. You can opt out of texts at any time by replying STOP. Message and data rates may apply.</p>
+        <h2 class="h h3" style="margin-top:28px">Analytics and cookies</h2>
+        <p>[Describe any analytics or cookies used once they are chosen.]</p>
+        <h2 class="h h3" style="margin-top:28px">We don’t sell your information</h2>
+        <p>We do not sell your personal information.</p>
+        <h2 class="h h3" style="margin-top:28px">Contact and deletion requests</h2>
+        <p>To ask what we hold about you or to have it deleted, email <a href={`mailto:${site.email}`}>{site.email}</a> or write to {site.team}, {site.brokerage}, {officeLine}.</p>
+      </div>
+    </div>
+  </section>
+</Base>

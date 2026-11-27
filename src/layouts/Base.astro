@@ -1,0 +1,214 @@
+---
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/barlow-condensed/600.css';
+import '@fontsource/barlow-condensed/700.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { site, officeLine } from '../config/site';
+import { areas } from '../data/areas';
+import { u, media } from '../lib/url';
+
+interface Props {
+  title: string;
+  description: string;
+  active?: string;
+  cta?: false | { title?: string; text?: string };
+  jsonld?: object[];
+  breadcrumb?: { name: string; path: string }[];
+}
+const { title, description, active, cta = {}, jsonld = [], breadcrumb } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(media('img/bros.jpg'), Astro.site).href;
+const abs = (p: string) => new URL(u(p), Astro.site).href;
+
+const team = {
+  '@context': 'https://schema.org',
+  '@type': 'RealEstateAgent',
+  '@id': abs('/#team'),
+  name: site.fullName,
+  url: abs('/'),
+  image: ogImage,
+  logo: new URL(media('img/logo-lockup.png'), Astro.site).href,
+  telephone: '+1-407-803-4049',
+  email: site.email,
+  address: { '@type': 'PostalAddress', streetAddress: site.office.street, addressLocality: site.office.city, addressRegion: site.office.region, postalCode: site.office.postal, addressCountry: 'US' },
+  areaServed: areas.map((a) => ({ '@type': 'City', name: `${a.name}, FL` })),
+  parentOrganization: { '@type': 'RealEstateAgent', name: site.brokerage },
+  employee: [
+    { '@type': 'Person', name: site.people.justin.name, jobTitle: site.people.justin.title, telephone: '+1-407-690-4917', email: site.people.justin.email },
+    { '@type': 'Person', name: site.people.nick.name, jobTitle: site.people.nick.title, telephone: '+1-407-803-4049', email: site.people.nick.email },
+  ],
+  aggregateRating: { '@type': 'AggregateRating', ratingValue: site.rating.value, reviewCount: site.rating.count, bestRating: 5 },
+  sameAs: [site.social.facebook, site.social.instagram, site.social.youtube, site.social.ratemyagent],
+};
+const crumbs = breadcrumb && {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [{ name: 'Home', path: '/' }, ...breadcrumb].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: abs(c.path) })),
+};
+const blocks = [team, ...(crumbs ? [crumbs] : []), ...jsonld];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta name="theme-color" content="#0E1027" />
+  <meta name="format-detection" content="telephone=yes" />
+  <link rel="icon" type="image/png" href={u('/favicon.png')} />
+  <link rel="apple-touch-icon" href={u('/apple-touch-icon.png')} />
+  <link rel="sitemap" href={u('/sitemap-index.xml')} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LiveFloLife" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta name="twitter:card" content="summary_large_image" />
+  {blocks.map((b) => <script type="application/ld+json" set:html={JSON.stringify(b)} />)}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <Header active={active} />
+  <main id="main">
+    <slot />
+  </main>
+  {cta !== false && <CtaBand {...cta} />}
+  <Footer />
+
+  <nav class="quickbar" aria-label="Quick contact">
+    <a class="call" href={site.phoneHref}><Icon name="phone" />Call</a>
+    <a href={site.smsHref}><Icon name="sms" />Text</a>
+    <a href={u('/contact/#lead-form')}><Icon name="mail" />Message</a>
+  </nav>
+
+  <dialog class="vdialog" data-vdialog aria-label="Video">
+    <div class="vd-inner">
+      <button type="button" class="vd-close" data-vclose aria-label="Close video"><Icon name="close" /></button>
+      <div class="vd-frame" data-vframe></div>
+      <p class="vd-title" data-vtitle></p>
+    </div>
+  </dialog>
+
+  <script>
+    // ---- Mobile menu ----
+    const btn = document.querySelector<HTMLButtonElement>('[data-menu-btn]');
+    btn?.addEventListener('click', () => {
+      const open = document.body.classList.toggle('menu-open');
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && document.body.classList.contains('menu-open')) btn?.click();
+    });
+
+    // ---- Video: build a player for a clip (YouTube id or MP4) ----
+    const mount = (el: HTMLElement, d: DOMStringMap, autoplay = true) => {
+      el.innerHTML = '';
+      if (d.yt) {
+        const f = document.createElement('iframe');
+        f.src = `https://www.youtube-nocookie.com/embed/${d.yt}?autoplay=${autoplay ? 1 : 0}&rel=0&playsinline=1&modestbranding=1`;
+        f.title = d.title || 'Video';
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.allowFullscreen = true;
+        el.appendChild(f);
+      } else {
+        const v = document.createElement('video');
+        v.src = d.src || '';
+        if (d.poster) v.poster = d.poster;
+        v.controls = true;
+        v.playsInline = true;
+        v.setAttribute('playsinline', '');
+        v.preload = 'metadata';
+        el.appendChild(v);
+        if (autoplay) v.play().catch(() => {});
+      }
+    };
+
+    // Dialog player for poster cards
+    const dlg = document.querySelector<HTMLDialogElement>('[data-vdialog]');
+    const frame = document.querySelector<HTMLElement>('[data-vframe]');
+    const vtitle = document.querySelector<HTMLElement>('[data-vtitle]');
+    let lastTrigger: HTMLElement | null = null;
+    document.querySelectorAll<HTMLElement>('[data-play]').forEach((card) => {
+      card.addEventListener('click', () => {
+        if (!dlg || !frame) return;
+        lastTrigger = card;
+        if (vtitle) vtitle.textContent = card.dataset.title || '';
+        mount(frame, card.dataset);
+        dlg.showModal();
+      });
+    });
+    const closeDlg = () => { if (frame) frame.innerHTML = ''; dlg?.close(); lastTrigger?.focus(); };
+    document.querySelector('[data-vclose]')?.addEventListener('click', closeDlg);
+    dlg?.addEventListener('click', (e) => { if (e.target === dlg) closeDlg(); });
+    dlg?.addEventListener('cancel', (e) => { e.preventDefault(); closeDlg(); });
+
+    // Inline players with playlists
+    document.querySelectorAll<HTMLElement>('[data-player]').forEach((wrap) => {
+      const stage = wrap.querySelector<HTMLElement>('.player');
+      const clips = [...wrap.querySelectorAll<HTMLButtonElement>('[data-clip]')];
+      const start = wrap.querySelector<HTMLButtonElement>('[data-player-start]');
+      const play = (i: number) => {
+        clips.forEach((c, k) => c.setAttribute('aria-current', String(k === i)));
+        if (stage) mount(stage, clips[i].dataset);
+      };
+      start?.addEventListener('click', () => play(Math.max(0, clips.findIndex((c) => c.getAttribute('aria-current') === 'true'))));
+      clips.forEach((c, i) => c.addEventListener('click', () => play(i)));
+    });
+
+    // ---- Lead forms ----
+    document.querySelectorAll<HTMLFormElement>('[data-lead-form]').forEach((form) => {
+      const status = form.querySelector<HTMLElement>('[data-status]');
+      const say = (msg: string, ok: boolean) => { if (status) { status.textContent = msg; status.className = `form-status span-2 ${ok ? 'ok' : 'err'}`; } };
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+        if (data.company) return; // honeypot
+        if (!data.name?.trim()) return say('Please add your name.', false);
+        if (!data.phone?.trim() && !data.email?.trim()) return say('Please add a phone number or email so we can reach you.', false);
+        if (form.querySelector<HTMLInputElement>('[name=address][required]') && !data.address?.trim()) return say('Please add the property address.', false);
+        if (!data.consent) return say('Please tick the box so we’re allowed to contact you.', false);
+        const payload = { ...data, source_page: location.pathname };
+        delete (payload as Record<string, string>).company;
+        const endpoint = form.dataset.endpoint;
+        if (endpoint) {
+          try {
+            const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
+            if (!r.ok) throw new Error(String(r.status));
+            form.reset();
+            say('Thanks — one of us will be in touch shortly.', true);
+          } catch {
+            say('Something went wrong sending that. Please call or text (407) 803-4049.', false);
+          }
+          return;
+        }
+        // No backend configured: open the visitor's email app, addressed to the shared inbox.
+        const lines = Object.entries(payload).filter(([, v]) => v && v !== '—').map(([k, v]) => `${k.replace(/_/g, ' ')}: ${v}`);
+        const subject = `Website enquiry — ${data.intent || 'General'} — ${data.name}`;
+        location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+        say('Your email app should open with your message ready to send. If it doesn’t, call or text (407) 803-4049.', true);
+      });
+    });
+
+    // ---- Review filter ----
+    const filterBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    filterBtns.forEach((b) => b.addEventListener('click', () => {
+      const f = b.dataset.filter;
+      filterBtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      document.querySelectorAll<HTMLElement>('[data-role]').forEach((card) => {
+        const show = f === 'all' || (f === 'nick' ? card.dataset.nick === 'true' : card.dataset.role === f);
+        card.hidden = !show;
+      });
+    }));
+  </script>
+</body>
+</html>

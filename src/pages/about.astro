@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import Player from '../components/Player.astro';
+import ReviewCard from '../components/ReviewCard.astro';
+import { site } from '../config/site';
+import { reviews } from '../data/reviews';
+import { videos } from '../data/videos';
+import { u, media } from '../lib/url';
+
+const j = site.people.justin, n = site.people.nick;
+const teamReviews = reviews.filter((r) => r.nick).slice(0, 3);
+const videoLd = videos.map((v) => ({
+  '@context': 'https://schema.org', '@type': 'VideoObject',
+  name: `${v.brother === 'justin' ? j.name : n.name} — ${v.title}`,
+  description: `Intro video from ${v.brother === 'justin' ? j.name : n.name}, LiveFloLife.`,
+  thumbnailUrl: new URL(media(`video/${v.poster}`), Astro.site).href,
+  contentUrl: new URL(media(`video/${v.file}`), Astro.site).href,
+  uploadDate: '2026-11-22',
+  duration: `PT${v.seconds}S`,
+}));
+const people = [j, n].map((p) => ({ '@context': 'https://schema.org', '@type': 'Person', name: p.name, jobTitle: p.title, telephone: p.phone, email: p.email, worksFor: { '@type': 'RealEstateAgent', name: site.fullName }, hasCredential: { '@type': 'EducationalOccupationalCredential', credentialCategory: 'Florida real estate license', identifier: p.license } }));
+---
+<Base title="Meet Justin and Nick Shrouder | LiveFloLife, Central Florida" description="Ten short videos from Justin and Nick Shrouder — two brothers, born and raised in Florida, helping people buy and sell across Central Florida." active="about" jsonld={[...people, ...videoLd]} breadcrumb={[{ name: 'Get to Know Us', path: '/about/' }]} cta={{ title: 'Pick a brother. Or get both.', text: 'Either one picks up. Both know Central Florida inside out.' }}>
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Get to know us</p>
+      <h1 class="h h1" style="margin-top:16px">Hear it from us,<br /><span class="hl">not a template.</span></h1>
+      <p class="lede">Ten short videos — five from each brother. Watch the one who fits how you like to work, then call him directly.</p>
+      <div class="chips" style="margin-top:24px">
+        <a class="chip" href="#justin">Justin’s videos ↓</a>
+        <a class="chip" href="#nick">Nick’s videos ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="justin" style="padding-top:16px">
+    <div class="wrap split wide-left">
+      <Player brother="justin" name="Justin" />
+      <aside>
+        <h2 class="h h2">Justin<br />Shrouder</h2>
+        <p style="margin:8px 0 0;color:var(--blue-tint);font-weight:600">{j.title} · REALTOR® · FL Lic. #{j.license}</p>
+        <p style="margin:16px 0 0;color:var(--text-dark);font-size:17px">Born in Kissimmee and schooled in Kissimmee and St. Cloud. Justin spent seven years as a mortgage professional on both the wholesale and retail sides before becoming a REALTOR® — so he reads a loan estimate as easily as a floor plan. He still lives the local, on-the-water life.</p>
+        <div class="btn-row">
+          <a class="btn btn-accent" href={j.phoneHref}>Call Justin · {j.phone}</a>
+          <a class="btn btn-ghost" href={`mailto:${j.email}`}>{j.email}</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section light" id="nick">
+    <div class="wrap split wide-left">
+      <Player brother="nick" name="Nick" />
+      <aside>
+        <h2 class="h h2">Nicholas<br />Shrouder</h2>
+        <p style="margin:8px 0 0;color:var(--blue-deep);font-weight:600">{n.title} · REALTOR® · FL Lic. #{n.license}</p>
+        <p style="margin:16px 0 0;color:var(--ink-2);font-size:17px">Born and raised in Florida and a High Point University graduate. Nick bought and sold his own homes in his twenties and still owns rental property, so he knows the investor side as well as the homeowner side. Off the clock: music and boating.</p>
+        <div class="btn-row">
+          <a class="btn btn-dark" href={n.phoneHref}>Call Nick · {n.phone}</a>
+          <a class="btn" href={`mailto:${n.email}`} style="border:1.5px solid var(--blue-deep);color:var(--blue-deep)">{n.email}</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="stats three">
+        <div class="stat"><b>$100M+</b><span>in homes sold</span></div>
+        <div class="stat"><b>8,543</b><span>average views per listing</span></div>
+        <div class="stat"><b>7 yrs</b><span>of mortgage experience on the team</span></div>
+      </div>
+      <h2 class="h h2" style="margin-top:56px">Clients on working<br /><span class="hl">with both of us</span></h2>
+      <div class="grid grid-3" style="margin-top:24px">
+        {teamReviews.map((r) => <ReviewCard review={r} clamp />)}
+      </div>
+      <p style="margin-top:20px"><a href={u('/testimonials/')} class="tap" style="font-weight:600">Read all {site.rating.count} reviews →</a></p>
+    </div>
+  </section>
+</Base>

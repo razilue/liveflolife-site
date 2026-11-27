@@ -1,0 +1,29 @@
+---
+// Inline player + playlist for one brother. All clip info is in the HTML;
+// the script in Base.astro swaps the active clip.
+import Icon from './Icon.astro';
+import { media } from '../lib/url';
+import { byBrother } from '../data/videos';
+interface Props { brother: 'justin' | 'nick'; name: string }
+const { brother, name } = Astro.props;
+const clips = byBrother(brother);
+const first = clips[0];
+---
+<div class="player-wrap" data-player>
+  <div class="player">
+    <button type="button" class="poster-btn" data-player-start aria-label={`Play ${name}: ${first.title}`}>
+      <img src={media(`video/${first.poster}`)} alt={`${name} video`} width="1280" height="720" loading="lazy" data-player-poster />
+      <span class="play"><Icon name="play" size={26} /></span>
+    </button>
+  </div>
+  <ol class="playlist" aria-label={`${name} videos`}>
+    {clips.map((c, i) => (
+      <li>
+        <button type="button" data-clip data-src={media(`video/${c.file}`)} data-poster={media(`video/${c.poster}`)} data-yt={c.youtube ?? ''} data-title={c.title} aria-current={i === 0 ? 'true' : 'false'}>
+          <span class="pn">{String(i + 1).padStart(2, '0')}</span>
+          <span><span class="pt">{c.title}</span><span class="pd">{c.duration}</span></span>
+        </button>
+      </li>
+    ))}
+  </ol>
+</div>

@@ -1,0 +1,20 @@
+---
+import { site } from '../config/site';
+import { u } from '../lib/url';
+interface Props { title?: string; text?: string }
+const { title = 'Want to see if we’re the right fit?', text = 'A quick call is the easiest way to find out. No pressure, no robots.' } = Astro.props;
+---
+<section class="section-sm" aria-label="Get in touch">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2 class="h h2">{title}</h2>
+        <p>{text}</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-white" href={u('/contact/')}>Send us a message</a>
+        <a class="btn btn-ghost" href={site.phoneHref}>Call {site.phone}</a>
+      </div>
+    </div>
+  </div>
+</section>

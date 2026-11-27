@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { site } from '../config/site';
+---
+<Base title="What’s Your Central Florida Home Worth? | LiveFloLife" description="Request a personal home-value report from Justin or Nick Shrouder — not an automated estimate. No obligation." active="sellers" cta={false} breadcrumb={[{ name: 'Home Value', path: '/home-valuation/' }]}>
+  <section class="hero">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Home value</p>
+        <h1 class="h h1" style="margin-top:16px">What’s your<br />home worth?<br /><span class="hl">Ask a person.</span></h1>
+        <p class="lede">Online estimates guess from a distance. We put together a personal report for your home and walk you through it — no obligation.</p>
+        <ol class="steps" style="margin-top:28px;max-width:500px">
+          <li><span class="n">01</span><span><strong style="display:block">Prepared by Justin or Nick</strong><span class="muted">Not an algorithm, not a call center.</span></span></li>
+          <li><span class="n">02</span><span><strong style="display:block">Based on your home and what’s selling nearby</strong><span class="muted">Tell us about upgrades and condition — it all counts.</span></span></li>
+          <li><span class="n">03</span><span><strong style="display:block">A conversation, not a sales pitch</strong><span class="muted">We go through it together, whether you sell now or later.</span></span></li>
+        </ol>
+        <div class="stats" style="margin-top:32px;max-width:500px">
+          <div class="stat"><b>$100M+</b><span>in homes sold</span></div>
+          <div class="stat"><b>5.0★</b><span>{site.rating.count} reviews on RateMyAgent</span></div>
+        </div>
+      </div>
+      <LeadForm variant="valuation" id="lead-form" title="Request your home value" />
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,43 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../config/site';
+import { u, media } from '../lib/url';
+interface Props { active?: string }
+const { active } = Astro.props;
+const links = [
+  { id: 'about', label: 'Get to Know Us', href: u('/about/') },
+  { id: 'buyers', label: 'Buyers', href: u('/buyers/') },
+  { id: 'sellers', label: 'Sellers', href: u('/sellers/') },
+  { id: 'areas', label: 'Areas', href: u('/our-areas/') },
+  { id: 'reviews', label: 'Reviews', href: u('/testimonials/') },
+  { id: 'contact', label: 'Contact', href: u('/contact/') },
+];
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="logo" href={u('/')} aria-label="LiveFloLife home">
+      <img src={media('img/logo-lockup.png')} alt="LiveFloLife, powered by Avanti Way" width="932" height="268" />
+    </a>
+    <nav class="desktop" aria-label="Main">
+      {links.map((l) => <a href={l.href} aria-current={active === l.id ? 'page' : undefined}>{l.label}</a>)}
+    </nav>
+    <div class="hdr-contact">
+      <div class="hdr-phone">
+        <a href={site.phoneHref}>{site.phone}</a>
+        <span>Brokered by {site.brokerage}</span>
+      </div>
+      <a class="btn btn-accent" href={u('/home-valuation/')}>Get a home value</a>
+    </div>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-btn>
+      <Icon name="menu" class="i-open" />
+      <Icon name="close" class="i-close" />
+    </button>
+  </div>
+  <nav class="sheet" id="mobile-menu" aria-label="Main">
+    <a class="nav" href={u('/')} aria-current={active === 'home' ? 'page' : undefined}>Home</a>
+    {links.map((l) => <a class="nav" href={l.href} aria-current={active === l.id ? 'page' : undefined}>{l.label}</a>)}
+    <a class="btn btn-accent" href={u('/home-valuation/')}>Get a home value</a>
+    <a class="btn btn-ghost" href={site.phoneHref}>Call {site.phone}</a>
+    <span class="small">Brokered by {site.brokerage}</span>
+  </nav>
+</header>

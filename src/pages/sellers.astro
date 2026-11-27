@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import VideoCard from '../components/VideoCard.astro';
+import ReviewCard from '../components/ReviewCard.astro';
+import Faq from '../components/Faq.astro';
+import { site } from '../config/site';
+import { videos } from '../data/videos';
+import { sellerReviews } from '../data/reviews';
+import { u } from '../lib/url';
+
+const clip = videos.find((v) => v.id === 'nick-3')!;
+const picks = sellerReviews.filter((r) => r.featured).slice(0, 3);
+const faqs = [
+  { q: 'How do you work out what my home is worth?', a: 'We put together a personal report for your home and walk you through it. There’s no instant, automated price.' },
+  { q: 'How do you market a listing?', a: 'Professional photos, video and marketing built to get your home in front of as many buyers as possible — our listings average 8,543 views.' },
+  { q: 'Can you help if I’m selling from out of state?', a: 'Yes. Several of our sellers handled the whole sale remotely, with forms and signing done online.' },
+  { q: 'Who is your brokerage?', a: `${site.brokerage}, 7726 Winegard Road, Orlando, FL 32809.` },
+];
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+<Base title="Sell Your Central Florida Home | LiveFloLife" description="Sell your home in St. Cloud, Kissimmee, Orlando and across Central Florida. A personal home-value report, marketing that gets seen, and two brothers who answer the phone." active="sellers" jsonld={[faqLd]} breadcrumb={[{ name: 'Sellers', path: '/sellers/' }]}>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Selling in Central Florida</p>
+        <h1 class="h h1" style="margin-top:16px">Price it right.<br /><span class="hl">Market it hard.</span></h1>
+        <p class="lede">It starts with a home-value report we put together ourselves — never an instant estimate. Then we prepare, market and negotiate your home all the way to closing.</p>
+        <div class="btn-row">
+          <a class="btn btn-accent" href={u('/home-valuation/')}>Get a home value</a>
+          <a class="btn btn-ghost" href={site.phoneHref}>Call {site.phone}</a>
+        </div>
+      </div>
+      <VideoCard video={clip} title="Meet Nick" sub={clip.duration} alt="Nick Shrouder" eager />
+    </div>
+  </section>
+
+  <section class="section light">
+    <div class="wrap">
+      <p class="eyebrow plain">How a listing works with us</p>
+      <h2 class="h h2" style="margin-top:10px">Four steps. No surprises.</h2>
+      <ol class="grid grid-4" style="list-style:none;padding:0;margin:28px 0 0">
+        <li class="card-white"><span class="h" style="font-size:38px;color:var(--blue-deep)">01</span><h3 class="h h3" style="margin-top:8px">Price</h3><p style="margin:8px 0 0;color:var(--ink-2)">A personal home-value report, and a pricing plan we walk you through.</p></li>
+        <li class="card-white"><span class="h" style="font-size:38px;color:var(--blue-deep)">02</span><h3 class="h h3" style="margin-top:8px">Prepare</h3><p style="margin:8px 0 0;color:var(--ink-2)">Prep and staging advice that makes sense for Florida homes.</p></li>
+        <li class="card-white"><span class="h" style="font-size:38px;color:var(--blue-deep)">03</span><h3 class="h h3" style="margin-top:8px">Market</h3><p style="margin:8px 0 0;color:var(--ink-2)">Photos, video and marketing built to get your home seen.</p></li>
+        <li class="card" style="background:var(--navy);border:0;color:#fff"><span class="h" style="font-size:38px;color:var(--blue)">04</span><h3 class="h h3" style="margin-top:8px">Negotiate and close</h3><p style="margin:8px 0 0;color:var(--text-dark)">Offers, inspections and a steady hand to the closing table.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split center">
+      <div>
+        <div class="h" style="font-size:clamp(84px,20vw,168px);color:var(--blue);line-height:.85">8,543</div>
+        <p class="h h3" style="margin-top:10px">Average views per listing</p>
+        <p class="lede">Getting your home in front of as many buyers as possible is the job. Over $100M sold says the approach works.</p>
+      </div>
+      <div class="grid">{picks.slice(0, 2).map((r) => <ReviewCard review={r} clamp />)}</div>
+    </div>
+  </section>
+
+  <Faq title="Seller<br>questions" items={faqs} />
+
+  <section class="section-sm">
+    <div class="wrap">
+      <div class="card" style="display:flex;flex-direction:column;gap:18px">
+        <div><h2 class="h h2">What’s your home worth?</h2><p class="lede" style="margin-top:8px">A personal report from Justin or Nick. No obligation.</p></div>
+        <div class="btn-row" style="margin:0"><a class="btn btn-accent" href={u('/home-valuation/')}>Request my home value</a></div>
+      </div>
+    </div>
+  </section>
+</Base>

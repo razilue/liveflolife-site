@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import { areas } from '../../data/areas';
+import { u } from '../../lib/url';
+---
+<Base title="Central Florida Communities | Orlando, Kissimmee, St. Cloud and More" description="The six Central Florida communities the Shrouder Brothers know firsthand: Kissimmee, St. Cloud, Orlando, Lake Nona, Winter Garden and Clermont." active="areas" breadcrumb={[{ name: 'Areas', path: '/our-areas/' }]}>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Central Florida</p>
+      <h1 class="h h1" style="margin-top:16px">Where we work.<br /><span class="hl">Where we live.</span></h1>
+      <p class="lede">Six communities we know firsthand. Not live market widgets — just what each place is like, from two people who grew up around here.</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:0">
+    <div class="wrap grid grid-2">
+      {areas.map((a, i) => (
+        <article class="area-card" style="min-height:220px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+            <span class="h" style="font-size:20px;color:var(--blue)">{String(i + 1).padStart(2, '0')}</span>
+            <span class:list={['tag', { hot: a.justin }]}>{a.tag}</span>
+          </div>
+          <h2 class="an" style="font-size:clamp(34px,9vw,48px);margin:4px 0 0">{a.name}</h2>
+          <p class="al" style="margin:0">{a.line}</p>
+          <div style="margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 20px;padding-top:10px">
+            <a href={u(`/our-areas/${a.slug}/`)} style="color:#fff;font-weight:600;min-height:44px;display:inline-flex;align-items:center">Area guide →</a>
+            <a href={u(`/contact/?area=${a.slug}#lead-form`)} style="font-weight:600;min-height:44px;display:inline-flex;align-items:center">Talk about {a.name}</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="section-sm">
+    <div class="wrap">
+      <div class="card-white" style="display:flex;flex-direction:column;gap:16px">
+        <h2 class="h h2">Not sure where to land?</h2>
+        <p style="margin:0;color:var(--ink-2)">Tell us how you live — commute, schools, water, budget — and we’ll tell you honestly which areas fit.</p>
+        <div class="btn-row" style="margin:0"><a class="btn btn-dark" href={u('/contact/')}>Ask the brothers</a></div>
+      </div>
+    </div>
+  </section>
+</Base>

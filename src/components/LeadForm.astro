@@ -1,0 +1,55 @@
+---
+// One lead form for every page. Submissions go to the shared inbox.
+// With PUBLIC_FORM_ENDPOINT set, it POSTs JSON there; otherwise it opens the
+// visitor's email app with the message filled in (works on any static host).
+import { site } from '../config/site';
+import { areas } from '../data/areas';
+type Variant = 'general' | 'buyer' | 'valuation' | 'area';
+interface Props { variant?: Variant; area?: string; title?: string; onLight?: boolean; id?: string }
+const { variant = 'general', area, title, onLight, id = 'lead-form' } = Astro.props;
+const submit = { general: 'Send', buyer: 'Send — start my search', valuation: 'Send — get my home value', area: 'Send' }[variant];
+const intents = variant === 'area'
+  ? [`Buy in ${area}`, `Sell in ${area}`, 'Buy and sell', 'Something else']
+  : ['Sell — get a home value', 'Buy', 'Buy and sell', 'Something else'];
+---
+<form class:list={['form', { 'on-light': onLight }]} id={id} data-lead-form data-endpoint={site.formEndpoint} data-to={site.email} data-variant={variant} novalidate>
+  {title && <h2 class="h h3 span-2">{title}</h2>}
+  {variant === 'valuation' && (
+    <label class="field span-2">Property address<input type="text" name="address" autocomplete="street-address" required /></label>
+  )}
+  <label class="field">Name<input type="text" name="name" autocomplete="name" required /></label>
+  <label class="field">Phone<input type="tel" name="phone" autocomplete="tel" inputmode="tel" /></label>
+  <label class="field span-2">Email<input type="email" name="email" autocomplete="email" inputmode="email" /></label>
+
+  {variant === 'valuation' ? (
+    <>
+      <label class="field">Bedrooms<select name="beds"><option>—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></label>
+      <label class="field">Bathrooms<select name="baths"><option>—</option><option>1</option><option>1.5</option><option>2</option><option>2.5</option><option>3+</option></select></label>
+      <label class="field span-2">When are you thinking of selling?<select name="timing"><option>Just curious</option><option>In the next 3 months</option><option>3–6 months</option><option>6–12 months</option></select></label>
+      <input type="hidden" name="intent" value="Sell — home value request" />
+    </>
+  ) : variant === 'buyer' ? (
+    <>
+      <label class="field">Area<select name="area"><option>Not sure yet</option>{areas.map((a) => <option>{a.name}</option>)}</select></label>
+      <label class="field">Price range<select name="price"><option>Not sure yet</option><option>Under $300k</option><option>$300k–$450k</option><option>$450k–$650k</option><option>$650k–$1M</option><option>$1M+</option></select></label>
+      <label class="field">Timeframe<select name="timing"><option>Just exploring</option><option>0–3 months</option><option>3–6 months</option><option>6–12 months</option></select></label>
+      <label class="field">Pre-approved?<select name="preapproved"><option>Not yet</option><option>Yes</option><option>Paying cash</option></select></label>
+      <input type="hidden" name="intent" value="Buy" />
+    </>
+  ) : (
+    <>
+      <label class="field">I want to<select name="intent">{intents.map((o) => <option>{o}</option>)}</select></label>
+      <label class="field">Area<select name="area">
+        {variant !== 'area' && <option>Not sure yet</option>}
+        {areas.map((a) => <option selected={a.name === area}>{a.name}</option>)}
+      </select></label>
+    </>
+  )}
+
+  <label class="field span-2">{variant === 'valuation' ? 'Upgrades, condition, anything we should know' : variant === 'general' ? 'Property address or message' : 'Anything else?'}<textarea name="message" rows="3"></textarea></label>
+  <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="company" tabindex="-1" autocomplete="off" /></label></div>
+  <label class="consent span-2"><input type="checkbox" name="consent" required />I agree to be contacted by call, email and text. Reply STOP to opt out. Message and data rates may apply.</label>
+  <button type="submit" class="btn btn-accent span-2">{submit}</button>
+  <p class="form-status span-2" role="status" aria-live="polite" data-status></p>
+  <p class="span-2 muted" style="margin:0;font-size:13px">Goes straight to our shared inbox, {site.email}. Rather talk? <a href={site.phoneHref}>{site.phone}</a></p>
+</form>

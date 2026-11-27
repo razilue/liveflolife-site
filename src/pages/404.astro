@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { u } from '../lib/url';
+---
+<Base title="Page not found | LiveFloLife" description="That page has moved. Head home or get in touch with the Shrouder Brothers.">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">404</p>
+      <h1 class="h h1" style="margin-top:16px">That page has<br /><span class="hl">moved on.</span></h1>
+      <p class="lede">We rebuilt the site, so some old links don’t go anywhere now. These will get you where you need to be.</p>
+      <div class="btn-row">
+        <a class="btn btn-accent" href={u('/')}>Go home</a>
+        <a class="btn btn-ghost" href={u('/about/')}>Get to know us</a>
+        <a class="btn btn-ghost" href={u('/contact/')}>Contact</a>
+      </div>
+    </div>
+  </section>
+</Base>

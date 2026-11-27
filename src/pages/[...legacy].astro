@@ -1,0 +1,32 @@
+---
+// Old URLs from the previous site. Static hosts like GitHub Pages can't send
+// real 301s, so each gets a tiny redirect page. On Cloudflare Pages the
+// public/_redirects file sends proper 301s instead.
+import { u } from '../lib/url';
+
+export function getStaticPaths() {
+  const map: Record<string, string> = {
+    'properties': '/buyers/',
+    'perfect-home-finder': '/buyers/',
+    'buyers-guide': '/buyers/',
+    'sellers-guide': '/sellers/',
+    'mortgage-calculator': '/buyers/',
+    'blog': '/',
+  };
+  return Object.entries(map).map(([legacy, to]) => ({ params: { legacy }, props: { to } }));
+}
+const target = u(Astro.props.to);
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Moved — LiveFloLife</title>
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href={target} />
+  <meta http-equiv="refresh" content={`0; url=${target}`} />
+</head>
+<body style="background:#0E1027;color:#fff;font-family:system-ui,sans-serif;padding:24px">
+  <p>This page has moved. <a href={target} style="color:#9CC3DA">Continue →</a></p>
+</body>
+</html>

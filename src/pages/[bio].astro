@@ -1,0 +1,39 @@
+---
+// Short standalone bio pages kept at the old URLs for SEO.
+import Base from '../layouts/Base.astro';
+import VideoCard from '../components/VideoCard.astro';
+import { site } from '../config/site';
+import { videos } from '../data/videos';
+import { u } from '../lib/url';
+
+export function getStaticPaths() {
+  return [
+    { params: { bio: 'justin-shrouder' }, props: { who: 'justin' } },
+    { params: { bio: 'nicholas-shrouder' }, props: { who: 'nick' } },
+  ];
+}
+const { who } = Astro.props as { who: 'justin' | 'nick' };
+const p = site.people[who];
+const bio = who === 'justin'
+  ? 'Born in Kissimmee and schooled in Kissimmee and St. Cloud. Justin spent seven years as a mortgage professional on both the wholesale and retail sides before becoming a REALTOR® — so he reads a loan estimate as easily as a floor plan. He still lives the local, on-the-water life.'
+  : 'Born and raised in Florida and a High Point University graduate. Nick bought and sold his own homes in his twenties and still owns rental property, so he knows the investor side as well as the homeowner side. Off the clock: music and boating.';
+const clip = videos.find((v) => v.id === `${who}-1`)!;
+const personLd = { '@context': 'https://schema.org', '@type': 'Person', name: p.name, jobTitle: p.title, telephone: p.phone, email: p.email, description: bio, worksFor: { '@type': 'RealEstateAgent', name: site.fullName } };
+---
+<Base title={`${p.name}, ${p.title} | LiveFloLife`} description={bio.slice(0, 155)} active="about" jsonld={[personLd]} breadcrumb={[{ name: 'Get to Know Us', path: '/about/' }, { name: p.name, path: `/${Astro.params.bio}/` }]}>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">{p.title} · REALTOR® · FL Lic. #{p.license}</p>
+        <h1 class="h h1" style="margin-top:16px">{p.name}</h1>
+        <p class="lede">{bio}</p>
+        <div class="btn-row">
+          <a class="btn btn-accent" href={p.phoneHref}>Call {who === 'justin' ? 'Justin' : 'Nick'} · {p.phone}</a>
+          <a class="btn btn-ghost" href={`mailto:${p.email}`}>{p.email}</a>
+        </div>
+        <p style="margin-top:20px"><a href={u(`/about/#${who}`)} class="tap" style="font-weight:600">Watch all five of his videos →</a></p>
+      </div>
+      <VideoCard video={clip} title={clip.title} sub={clip.duration} alt={p.name} eager />
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import VideoCard from '../components/VideoCard.astro';
+import ReviewCard from '../components/ReviewCard.astro';
+import LeadForm from '../components/LeadForm.astro';
+import Faq from '../components/Faq.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../config/site';
+import { areas } from '../data/areas';
+import { videos } from '../data/videos';
+import { buyerReviews } from '../data/reviews';
+import { u } from '../lib/url';
+
+const clip = videos.find((v) => v.id === 'justin-3')!;
+const picks = [buyerReviews[0], buyerReviews[1], buyerReviews.find((r) => r.headline.startsWith('Wonderful 1st'))!];
+const faqs = [
+  { q: 'Do you have a home search on your site?', a: 'No. Browse on whichever site you like, then send us the homes that catch your eye. We’ll tell you what we know, set up tours and help you decide.' },
+  { q: 'Which areas do you cover?', a: 'Kissimmee, St. Cloud, Orlando, Lake Nona, Winter Garden and Clermont — and the rest of Central Florida.' },
+  { q: 'Do you work with first-time buyers?', a: 'Yes — many of our reviews are from first-time buyers. We walk you through each step, from pre-approval to closing.' },
+  { q: 'Who is your brokerage?', a: `${site.brokerage}, 7726 Winegard Road, Orlando, FL 32809.` },
+];
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+<Base title="Buying a Home in Central Florida | The Shrouder Brothers, LiveFloLife" description="Buy a home in Kissimmee, St. Cloud, Orlando and across Central Florida with two brothers who grew up here. Tours, offers, negotiation and closing." active="buyers" jsonld={[faqLd]} breadcrumb={[{ name: 'Buyers', path: '/buyers/' }]}>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Buying in Central Florida</p>
+        <h1 class="h h1" style="margin-top:16px">Find the right<br /><span class="hl">place to land.</span></h1>
+        <p class="lede">Browse listings wherever you like. Bring them to us for the parts an app can’t do — and work with two brothers who grew up here.</p>
+        <div class="btn-row">
+          <a class="btn btn-accent" href="#buyer-form">Tell us what you’re looking for</a>
+          <a class="btn btn-ghost" href={site.phoneHref}>Call {site.phone}</a>
+        </div>
+      </div>
+      <VideoCard video={clip} title="Meet Justin" sub={clip.duration} alt="Justin Shrouder on a dock" eager />
+    </div>
+  </section>
+
+  <section class="section light">
+    <div class="wrap">
+      <p class="eyebrow plain">Why work with us</p>
+      <h2 class="h h2" style="margin-top:10px">Browse anywhere.<br />Bring it to us.</h2>
+      <div class="grid grid-2" style="margin-top:28px">
+        <div class="card-white">
+          <h3 class="h h3" style="color:var(--ink-3)">What the apps give you</h3>
+          <ul style="margin:14px 0 0;padding-left:20px;color:var(--ink-2);display:flex;flex-direction:column;gap:8px">
+            <li>Listings and photos</li><li>Price history</li><li>Saved searches and alerts</li>
+          </ul>
+        </div>
+        <div class="card" style="background:var(--navy);border:0;color:#fff">
+          <h3 class="h h3" style="color:var(--blue)">What we add</h3>
+          <ul style="list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;color:var(--text-dark)">
+            <li style="display:flex;gap:10px"><Icon name="check" size={22} />Honest takes on the neighborhoods we know</li>
+            <li style="display:flex;gap:10px"><Icon name="check" size={22} />Tours, second looks and straight answers</li>
+            <li style="display:flex;gap:10px"><Icon name="check" size={22} />Offer strategy and negotiation</li>
+            <li style="display:flex;gap:10px"><Icon name="check" size={22} />Inspections, repairs and closing, handled</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="h h2">How buying with us works</h2>
+      <ol class="grid grid-4" style="list-style:none;padding:0;margin:28px 0 0">
+        <li class="card"><span class="h" style="font-size:38px;color:var(--blue)">01</span><h3 class="h h3" style="margin-top:8px">A real conversation</h3><p style="margin:8px 0 0;color:var(--text-dark-2)">What you need, your timing and your budget — and whether you’re pre-approved yet.</p></li>
+        <li class="card"><span class="h" style="font-size:38px;color:var(--blue)">02</span><h3 class="h h3" style="margin-top:8px">Tours and honest takes</h3><p style="margin:8px 0 0;color:var(--text-dark-2)">We walk the homes and the neighborhoods with you.</p></li>
+        <li class="card"><span class="h" style="font-size:38px;color:var(--blue)">03</span><h3 class="h h3" style="margin-top:8px">Offer and negotiation</h3><p style="margin:8px 0 0;color:var(--text-dark-2)">Strategy, contingencies, inspections and repair requests.</p></li>
+        <li class="card-blue"><span class="h" style="font-size:38px;color:#DCEBF4">04</span><h3 class="h h3" style="margin-top:8px">To the closing table</h3><p style="margin:8px 0 0">Our lender, inspector and vendor list, start to finish.</p></li>
+      </ol>
+      <div class="chips" style="margin-top:32px;align-items:center">
+        <span style="color:var(--blue-tint);font-weight:600;margin-right:4px">Where we buy:</span>
+        {areas.map((a) => <a class="chip" href={u(`/our-areas/${a.slug}/`)}>{a.name}</a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section light">
+    <div class="wrap">
+      <h2 class="h h2">From buyers we’ve helped</h2>
+      <div class="grid grid-3" style="margin-top:24px">{picks.map((r) => <ReviewCard review={r} clamp />)}</div>
+    </div>
+  </section>
+
+  <Faq title="Buyer<br>questions" items={faqs} />
+
+  <section class="section light" id="buyer-form">
+    <div class="wrap split">
+      <div>
+        <h2 class="h h2">Tell us what<br /><span class="hl">you’re after.</span></h2>
+        <p class="lede">A few details and one of us will call you back. Prefer to talk now? {site.phone}.</p>
+      </div>
+      <LeadForm variant="buyer" id="lead-form" onLight />
+    </div>
+  </section>
+</Base>
