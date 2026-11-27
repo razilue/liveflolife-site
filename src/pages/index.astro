@@ -29,7 +29,7 @@ const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Li
     <div class="wrap hero-grid">
       <div>
         <p class="eyebrow">The Shrouder Brothers · Central Florida</p>
-        <h1 class="h h1" style="margin-top:16px">Born here.<br />Still here.<br /><span class="hl">Ready when you are.</span></h1>
+        <h1 class="h h1" style="margin-top:16px"><span class="line">Born here.</span><br /><span class="line">Still here.</span><br /><span class="hl">Ready when you are.</span></h1>
         <p class="lede">Justin and Nick were born and raised in Florida, and still live and breathe Central Florida. We help people buy and sell homes across Central Florida — and you can always reach one of us directly.</p>
         <div class="btn-row">
           <a class="btn btn-accent" href={u('/contact/')}>Work with us</a>
@@ -50,7 +50,7 @@ const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Li
     <div class="wrap">
       <div class="stats">
         <div class="stat"><b>$100M+</b><span>in homes sold</span></div>
-        <div class="stat"><b>5.0★</b><span>from {site.rating.count} reviews on RateMyAgent</span></div>
+        <div class="stat"><b>5.0<svg class="star-inline" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></b><span>from {site.rating.count} reviews on RateMyAgent</span></div>
         <div class="stat"><b>8,543</b><span>average views per listing</span></div>
         <div class="stat"><b>6</b><span>Central Florida communities</span></div>
       </div>
@@ -62,17 +62,17 @@ const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Li
       <img class="photo" src={media('img/bros.jpg')} alt="Justin and Nick Shrouder" width="600" height="900" loading="lazy" style="max-width:440px" />
       <div>
         <p class="eyebrow plain">Get to know us</p>
-        <h2 class="h h2" style="margin-top:10px">Two brothers.<br />One team. Local for life.</h2>
+        <h2 class="h h2" style="margin-top:10px"><span class="line">Two brothers.</span><br /><span class="line">One team. Local for life.</span></h2>
         <div class="grid grid-2" style="margin-top:28px">
           <article class="card-white">
             <h3 class="h h3">Justin Shrouder</h3>
             <p style="margin:10px 0 0;color:var(--ink-2)">Born in Kissimmee, schooled in Kissimmee and St. Cloud. Seven years as a mortgage professional before becoming a REALTOR®.</p>
-            <p style="margin:10px 0 0;display:flex;flex-wrap:wrap;gap:0 18px;font-weight:600"><a class="tap" href={site.people.justin.phoneHref}>{site.people.justin.phone}</a><a class="tap" href={u('/about/#justin')}>Watch his videos →</a></p>
+            <div class="person-actions"><a class="pill solid" href={site.people.justin.phoneHref}><Icon name="phone" />Call Justin</a><a class="pill" href={u('/about/#justin')}><Icon name="play" />His videos</a></div>
           </article>
           <article class="card-white">
             <h3 class="h h3">Nicholas Shrouder</h3>
             <p style="margin:10px 0 0;color:var(--ink-2)">Born and raised in Florida, High Point University grad. Bought and sold his own homes in his twenties and still owns rental property.</p>
-            <p style="margin:10px 0 0;display:flex;flex-wrap:wrap;gap:0 18px;font-weight:600"><a class="tap" href={site.people.nick.phoneHref}>{site.people.nick.phone}</a><a class="tap" href={u('/about/#nick')}>Watch his videos →</a></p>
+            <div class="person-actions"><a class="pill solid" href={site.people.nick.phoneHref}><Icon name="phone" />Call Nick</a><a class="pill" href={u('/about/#nick')}><Icon name="play" />His videos</a></div>
           </article>
         </div>
       </div>
@@ -112,11 +112,11 @@ const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Li
 
   <section class="section" style="padding-top:0">
     <div class="wrap">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px">
+      <div class="head-row">
         <h2 class="h h2">Where we work</h2>
-        <a class="tap" href={u('/our-areas/')} style="font-weight:600">All six area guides →</a>
+        <a class="link-arrow" href={u('/our-areas/')}>All six area guides</a>
       </div>
-      <div class="grid grid-3" style="margin-top:28px">
+      <div class="grid grid-3 rail narrow" style="margin-top:24px">
         {areas.map((a) => (
           <a class="area-card" href={u(`/our-areas/${a.slug}/`)}>
             <span class="an">{a.name}</span>
@@ -130,7 +130,7 @@ const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Li
 
   <section class="section light" id="reviews">
     <div class="wrap">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px">
+      <div class="head-row">
         <h2 class="h h2">What clients say</h2>
         <div class="rating-box">
           <span class="big">5.0</span>
@@ -138,7 +138,7 @@ const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Li
           <span style="color:var(--ink-2)">{site.rating.count} verified reviews on RateMyAgent</span>
         </div>
       </div>
-      <div class="grid grid-3" style="margin-top:28px">
+      <div class="grid grid-3 rail" style="margin-top:24px">
         {homeReviews.map((r) => <ReviewCard review={r} clamp />)}
       </div>
       <div class="btn-row">
@@ -151,9 +151,9 @@ const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Li
   <section class="section" id="contact">
     <div class="wrap split">
       <div>
-        <h2 class="h h2">Let’s talk about<br /><span class="hl">your move.</span></h2>
+        <h2 class="h h2"><span class="line">Let’s talk about</span><br /><span class="hl">your move.</span></h2>
         <p class="lede">Call, text or send a note. Selling? Ask for a home value and we’ll put together a personal report — no instant guesses.</p>
-        <div style="display:flex;flex-direction:column;gap:4px;margin-top:20px;font-size:17px;font-weight:600">
+        <div class="contact-lines" style="display:flex;flex-direction:column;gap:2px;margin-top:20px;font-size:17px;font-weight:600">
           <a class="tap" href={site.phoneHref} style="color:#fff;text-decoration:none">Main · {site.phone}</a>
           <a class="tap" href={site.people.justin.phoneHref} style="color:#fff;text-decoration:none">Justin direct · {site.people.justin.phone}</a>
           <a class="tap" href={`mailto:${site.email}`}>{site.email}</a>

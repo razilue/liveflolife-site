@@ -27,7 +27,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
     <div class="wrap hero-grid">
       <div>
         <p class="eyebrow">Buying in Central Florida</p>
-        <h1 class="h h1" style="margin-top:16px">Find the right<br /><span class="hl">place to land.</span></h1>
+        <h1 class="h h1" style="margin-top:16px"><span class="line">Find the right</span><br /><span class="hl">place to land.</span></h1>
         <p class="lede">Browse listings wherever you like. Bring them to us for the parts an app can’t do — and work with two brothers who grew up here.</p>
         <div class="btn-row">
           <a class="btn btn-accent" href="#buyer-form">Tell us what you’re looking for</a>
@@ -41,7 +41,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
   <section class="section light">
     <div class="wrap">
       <p class="eyebrow plain">Why work with us</p>
-      <h2 class="h h2" style="margin-top:10px">Browse anywhere.<br />Bring it to us.</h2>
+      <h2 class="h h2" style="margin-top:10px"><span class="line">Browse anywhere.</span><br /><span class="line">Bring it to us.</span></h2>
       <div class="grid grid-2" style="margin-top:28px">
         <div class="card-white">
           <h3 class="h h3" style="color:var(--ink-3)">What the apps give you</h3>
@@ -81,7 +81,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
   <section class="section light">
     <div class="wrap">
       <h2 class="h h2">From buyers we’ve helped</h2>
-      <div class="grid grid-3" style="margin-top:24px">{picks.map((r) => <ReviewCard review={r} clamp />)}</div>
+      <div class="grid grid-3 rail" style="margin-top:24px">{picks.map((r) => <ReviewCard review={r} clamp />)}</div>
     </div>
   </section>
 
@@ -90,7 +90,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
   <section class="section light" id="buyer-form">
     <div class="wrap split">
       <div>
-        <h2 class="h h2">Tell us what<br /><span class="hl">you’re after.</span></h2>
+        <h2 class="h h2"><span class="line">Tell us what</span><br /><span class="hl">you’re after.</span></h2>
         <p class="lede">A few details and one of us will call you back. Prefer to talk now? {site.phone}.</p>
       </div>
       <LeadForm variant="buyer" id="lead-form" onLight />

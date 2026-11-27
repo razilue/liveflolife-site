@@ -15,11 +15,12 @@ const intents = variant === 'area'
 <form class:list={['form', { 'on-light': onLight }]} id={id} data-lead-form data-endpoint={site.formEndpoint} data-to={site.email} data-variant={variant} novalidate>
   {title && <h2 class="h h3 span-2">{title}</h2>}
   {variant === 'valuation' && (
-    <label class="field span-2">Property address<input type="text" name="address" autocomplete="street-address" required /></label>
+    <label class="field span-2"><span>Property address<span class="req" aria-hidden="true">*</span></span><input type="text" name="address" autocomplete="street-address" required /></label>
   )}
-  <label class="field">Name<input type="text" name="name" autocomplete="name" required /></label>
-  <label class="field">Phone<input type="tel" name="phone" autocomplete="tel" inputmode="tel" /></label>
-  <label class="field span-2">Email<input type="email" name="email" autocomplete="email" inputmode="email" /></label>
+  <label class="field span-2"><span>Name<span class="req" aria-hidden="true">*</span></span><input type="text" name="name" autocomplete="name" autocapitalize="words" enterkeyhint="next" required /></label>
+  <p class="field-note span-2">Phone or email — whichever you prefer.</p>
+  <label class="field"><span>Phone</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" enterkeyhint="next" /></label>
+  <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" /></label>
 
   {variant === 'valuation' ? (
     <>
@@ -48,8 +49,8 @@ const intents = variant === 'area'
 
   <label class="field span-2">{variant === 'valuation' ? 'Upgrades, condition, anything we should know' : variant === 'general' ? 'Property address or message' : 'Anything else?'}<textarea name="message" rows="3"></textarea></label>
   <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="company" tabindex="-1" autocomplete="off" /></label></div>
-  <label class="consent span-2"><input type="checkbox" name="consent" required />I agree to be contacted by call, email and text. Reply STOP to opt out. Message and data rates may apply.</label>
-  <button type="submit" class="btn btn-accent span-2">{submit}</button>
+  <label class="consent span-2" data-consent><input type="checkbox" name="consent" required />I agree to be contacted by call, email and text. Reply STOP to opt out. Message and data rates may apply.</label>
+  <button type="submit" class="btn btn-accent span-2" data-submit>{submit}</button>
   <p class="form-status span-2" role="status" aria-live="polite" data-status></p>
   <p class="span-2 muted" style="margin:0;font-size:13px">Goes straight to our shared inbox, {site.email}. Rather talk? <a href={site.phoneHref}>{site.phone}</a></p>
 </form>

@@ -40,7 +40,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
           <div style="padding:20px 22px">
             <p class="eyebrow plain">Your local guides</p>
             <p class="h h3" style="margin-top:6px">{area.justin ? 'Justin Shrouder' : 'Justin & Nick Shrouder'}</p>
-            <a href={u('/about/')} style="font-weight:600;min-height:44px;display:inline-flex;align-items:center">Watch their videos →</a>
+            <a class="link-arrow" href={u('/about/')}>Watch their videos</a>
           </div>
         </aside>
       </div>
@@ -51,7 +51,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
     <section class="section light">
       <div class="wrap">
         <h2 class="h h2">From clients in {area.name}</h2>
-        <div class="grid grid-3" style="margin-top:24px">{local.map((r) => <ReviewCard review={r} clamp />)}</div>
+        <div class="grid grid-3 rail" style="margin-top:24px">{local.map((r) => <ReviewCard review={r} clamp />)}</div>
       </div>
     </section>
   )}
@@ -61,7 +61,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
   <section class="section" id="area-form" style="padding-top:0">
     <div class="wrap split">
       <div>
-        <h2 class="h h2">Talk with us<br /><span class="hl">about {area.name}.</span></h2>
+        <h2 class="h h2"><span class="line">Talk with us</span><br /><span class="hl">about {area.name}.</span></h2>
         <p class="lede">Buying, selling or just curious — send a note and one of us will call you back.</p>
         <div class="chips" style="margin-top:24px">
           <span style="color:var(--blue-tint);font-weight:600;align-self:center;margin-right:4px">Other areas:</span>

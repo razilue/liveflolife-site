@@ -25,7 +25,7 @@ const people = [j, n].map((p) => ({ '@context': 'https://schema.org', '@type': '
   <section class="hero">
     <div class="wrap">
       <p class="eyebrow">Get to know us</p>
-      <h1 class="h h1" style="margin-top:16px">Hear it from us,<br /><span class="hl">not a template.</span></h1>
+      <h1 class="h h1" style="margin-top:16px"><span class="line">Hear it from us,</span><br /><span class="hl">not a template.</span></h1>
       <p class="lede">Ten short videos — five from each brother. Watch the one who fits how you like to work, then call him directly.</p>
       <div class="chips" style="margin-top:24px">
         <a class="chip" href="#justin">Justin’s videos ↓</a>
@@ -38,7 +38,7 @@ const people = [j, n].map((p) => ({ '@context': 'https://schema.org', '@type': '
     <div class="wrap split wide-left">
       <Player brother="justin" name="Justin" />
       <aside>
-        <h2 class="h h2">Justin<br />Shrouder</h2>
+        <h2 class="h h2"><span class="line">Justin</span><br /><span class="line">Shrouder</span></h2>
         <p style="margin:8px 0 0;color:var(--blue-tint);font-weight:600">{j.title} · REALTOR® · FL Lic. #{j.license}</p>
         <p style="margin:16px 0 0;color:var(--text-dark);font-size:17px">Born in Kissimmee and schooled in Kissimmee and St. Cloud. Justin spent seven years as a mortgage professional on both the wholesale and retail sides before becoming a REALTOR® — so he reads a loan estimate as easily as a floor plan. He still lives the local, on-the-water life.</p>
         <div class="btn-row">
@@ -53,7 +53,7 @@ const people = [j, n].map((p) => ({ '@context': 'https://schema.org', '@type': '
     <div class="wrap split wide-left">
       <Player brother="nick" name="Nick" />
       <aside>
-        <h2 class="h h2">Nicholas<br />Shrouder</h2>
+        <h2 class="h h2"><span class="line">Nicholas</span><br /><span class="line">Shrouder</span></h2>
         <p style="margin:8px 0 0;color:var(--blue-deep);font-weight:600">{n.title} · REALTOR® · FL Lic. #{n.license}</p>
         <p style="margin:16px 0 0;color:var(--ink-2);font-size:17px">Born and raised in Florida and a High Point University graduate. Nick bought and sold his own homes in his twenties and still owns rental property, so he knows the investor side as well as the homeowner side. Off the clock: music and boating.</p>
         <div class="btn-row">
@@ -71,11 +71,11 @@ const people = [j, n].map((p) => ({ '@context': 'https://schema.org', '@type': '
         <div class="stat"><b>8,543</b><span>average views per listing</span></div>
         <div class="stat"><b>7 yrs</b><span>of mortgage experience on the team</span></div>
       </div>
-      <h2 class="h h2" style="margin-top:56px">Clients on working<br /><span class="hl">with both of us</span></h2>
-      <div class="grid grid-3" style="margin-top:24px">
+      <h2 class="h h2" style="margin-top:56px"><span class="line">Clients on working</span><br /><span class="hl">with both of us</span></h2>
+      <div class="grid grid-3 rail" style="margin-top:24px">
         {teamReviews.map((r) => <ReviewCard review={r} clamp />)}
       </div>
-      <p style="margin-top:20px"><a href={u('/testimonials/')} class="tap" style="font-weight:600">Read all {site.rating.count} reviews →</a></p>
+      <p style="margin-top:20px"><a class="link-arrow" href={u('/testimonials/')}>Read all {site.rating.count} reviews</a></p>
     </div>
   </section>
 </Base>

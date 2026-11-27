@@ -31,7 +31,7 @@ const personLd = { '@context': 'https://schema.org', '@type': 'Person', name: p.
           <a class="btn btn-accent" href={p.phoneHref}>Call {who === 'justin' ? 'Justin' : 'Nick'} · {p.phone}</a>
           <a class="btn btn-ghost" href={`mailto:${p.email}`}>{p.email}</a>
         </div>
-        <p style="margin-top:20px"><a href={u(`/about/#${who}`)} class="tap" style="font-weight:600">Watch all five of his videos →</a></p>
+        <p style="margin-top:20px"><a class="link-arrow" href={u(`/about/#${who}`)}>Watch all five of his videos</a></p>
       </div>
       <VideoCard video={clip} title={clip.title} sub={clip.duration} alt={p.name} eager />
     </div>
