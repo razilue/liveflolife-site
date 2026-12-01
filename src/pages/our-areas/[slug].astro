@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import ReviewCard from '../../components/ReviewCard.astro';
 import Faq from '../../components/Faq.astro';
+import { faqAreas, faqSearch, faqBrokerage, faqLd } from '../../data/faqs';
 import { site } from '../../config/site';
 import { areas, type Area } from '../../data/areas';
 import { reviews } from '../../data/reviews';
@@ -15,19 +16,19 @@ const { area } = Astro.props as { area: Area };
 const local = reviews.filter((r) => r.city === area.name).slice(0, 3);
 const others = areas.filter((a) => a.slug !== area.slug);
 const faqs = [
-  { q: `Who covers ${area.name}?`, a: area.justin ? `Both brothers. Justin was born in ${area.name} and went to school here — call him direct at ${site.people.justin.phone}.` : `Both Justin and Nick. Call ${site.phone} or send a message and one of us will get back to you.` },
+  { q: `Who covers ${area.name}?`, a: area.justin ? `Both brothers — ${area.name} is where we grew up. Call or text ${site.phone}.` : `Both Justin and Nick. Call or text ${site.phone} or send a message and one of us will get back to you.` },
   { q: `Can you help me buy or sell in ${area.name}?`, a: `Yes. Tell us what you’re planning and we’ll walk you through it — tours, pricing, offers and closing.` },
-  { q: 'Who is your brokerage?', a: `${site.brokerage}, 7726 Winegard Road, Orlando, FL 32809.` },
+  faqBrokerage,
 ];
-const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+const faqJsonLd = faqLd(faqs);
 ---
-<Base title={`${area.name}, FL Real Estate | The Shrouder Brothers`} description={`Buying or selling in ${area.name}, Florida? ${area.line} Talk with Justin and Nick Shrouder.`} active="areas" jsonld={[faqLd]} breadcrumb={[{ name: 'Areas', path: '/our-areas/' }, { name: area.name, path: `/our-areas/${area.slug}/` }]}>
+<Base title={`${area.name}, FL Real Estate | The Shrouder Brothers`} description={`Buying or selling in ${area.name}, Florida? ${area.line} Talk with Justin and Nick Shrouder.`} active="areas" jsonld={[faqJsonLd]} breadcrumb={[{ name: 'Areas', path: '/our-areas/' }, { name: area.name, path: `/our-areas/${area.slug}/` }]}>
   <section class="hero">
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href={u('/our-areas/')}>Areas</a> / <span aria-current="page">{area.name}</span></nav>
       <div class="hero-grid" style="margin-top:20px">
         <div>
-          <p class="eyebrow">Area guide{area.justin ? ' · Justin’s hometown' : ''}</p>
+          <p class="eyebrow">Area guide{area.justin ? ' · Our hometown' : ''}</p>
           <h1 class="h" style="font-size:clamp(56px,15vw,132px);line-height:.85;margin-top:16px">{area.name}<span class="hl">, FL</span></h1>
           <p class="lede">{area.intro}</p>
           <div class="btn-row">
@@ -36,10 +37,10 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
           </div>
         </div>
         <aside class="card" style="padding:0;overflow:hidden">
-          <img src={media(area.justin ? 'video/justin-2.jpg' : 'img/bros.jpg')} alt={area.justin ? 'Justin Shrouder' : 'Justin and Nick Shrouder'} width="1280" height="720" loading="lazy" style="width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 25%" />
+          <img src={media('img/bros.jpg')} alt="Justin and Nick Shrouder" width="1280" height="720" loading="lazy" style="width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 25%" />
           <div style="padding:20px 22px">
             <p class="eyebrow plain">Your local guides</p>
-            <p class="h h3" style="margin-top:6px">{area.justin ? 'Justin Shrouder' : 'Justin & Nick Shrouder'}</p>
+            <p class="h h3" style="margin-top:6px">Justin &amp; Nick Shrouder</p>
             <a class="link-arrow" href={u('/about/')}>Watch their videos</a>
           </div>
         </aside>

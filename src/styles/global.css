@@ -447,3 +447,4 @@ a.card:hover { border-color: var(--blue); }
   .split.wide-right { grid-template-columns: .8fr 1.5fr; }
   .card-white .h3 { font-size: 28px; }
 }
+@media (min-width: 1024px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

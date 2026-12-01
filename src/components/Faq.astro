@@ -1,5 +1,5 @@
 ---
-export type QA = { q: string; a: string };
+import type { QA } from '../data/faqs';
 interface Props { title: string; items: QA[]; light?: boolean }
 const { title, items, light } = Astro.props;
 ---
@@ -10,7 +10,7 @@ const { title, items, light } = Astro.props;
       {items.map((it, i) => (
         <details open={i === 0}>
           <summary>{it.q}</summary>
-          <p>{it.a}</p>
+          {it.html ? <p set:html={it.html} /> : <p>{it.a}</p>}
         </details>
       ))}
     </div>

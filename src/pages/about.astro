@@ -20,7 +20,7 @@ const videoLd = videos.map((v) => ({
 }));
 const people = [j, n].map((p) => ({ '@context': 'https://schema.org', '@type': 'Person', name: p.name, jobTitle: p.title, telephone: p.phone, email: p.email, worksFor: { '@type': 'RealEstateAgent', name: site.fullName }, hasCredential: { '@type': 'EducationalOccupationalCredential', credentialCategory: 'Florida real estate license', identifier: p.license } }));
 ---
-<Base title="Meet Justin and Nick Shrouder | LiveFloLife, Central Florida" description="Ten short videos from Justin and Nick Shrouder — two brothers, born and raised in Florida, helping people buy and sell across Central Florida." active="about" jsonld={[...people, ...videoLd]} breadcrumb={[{ name: 'Get to Know Us', path: '/about/' }]} cta={{ title: 'Pick a brother. Or get both.', text: 'Either one picks up. Both know Central Florida inside out.' }}>
+<Base title="Meet Justin and Nick Shrouder | LiveFloLife, Central Florida" description="Ten short videos from Justin and Nick Shrouder — two brothers who grew up in Osceola County, helping people buy and sell across Central Florida." active="about" jsonld={[...people, ...videoLd]} breadcrumb={[{ name: 'Get to Know Us', path: '/about/' }]} cta={{ title: 'Pick a brother. Or get both.', text: 'Either one picks up. Both know Central Florida inside out.' }}>
 
   <section class="hero">
     <div class="wrap">
@@ -40,7 +40,7 @@ const people = [j, n].map((p) => ({ '@context': 'https://schema.org', '@type': '
       <aside>
         <h2 class="h h2"><span class="line">Justin</span><br /><span class="line">Shrouder</span></h2>
         <p style="margin:8px 0 0;color:var(--blue-tint);font-weight:600">{j.title} · REALTOR® · FL Lic. #{j.license}</p>
-        <p style="margin:16px 0 0;color:var(--text-dark);font-size:17px">Born in Kissimmee and schooled in Kissimmee and St. Cloud. Justin spent seven years as a mortgage professional on both the wholesale and retail sides before becoming a REALTOR® — so he reads a loan estimate as easily as a floor plan. He still lives the local, on-the-water life.</p>
+        <p style="margin:16px 0 0;color:var(--text-dark);font-size:17px">Born, raised, and now raising a family in Osceola County. Over a decade of mortgage and real estate experience, stays active in his community and local real estate board, and always up for exploring a new corner of Central Florida.</p>
         <div class="btn-row">
           <a class="btn btn-accent" href={j.phoneHref}>Call Justin · {j.phone}</a>
           <a class="btn btn-ghost" href={`mailto:${j.email}`}>{j.email}</a>
@@ -55,9 +55,9 @@ const people = [j, n].map((p) => ({ '@context': 'https://schema.org', '@type': '
       <aside>
         <h2 class="h h2"><span class="line">Nicholas</span><br /><span class="line">Shrouder</span></h2>
         <p style="margin:8px 0 0;color:var(--blue-deep);font-weight:600">{n.title} · REALTOR® · FL Lic. #{n.license}</p>
-        <p style="margin:16px 0 0;color:var(--ink-2);font-size:17px">Born and raised in Florida and a High Point University graduate. Nick bought and sold his own homes in his twenties and still owns rental property, so he knows the investor side as well as the homeowner side. Off the clock: music and boating.</p>
+        <p style="margin:16px 0 0;color:var(--ink-2);font-size:17px">Grew up in Osceola County, preschool through high school. From standout high school athlete to serving on the local real estate board and roles at the state and national levels.</p>
         <div class="btn-row">
-          <a class="btn btn-dark" href={n.phoneHref}>Call Nick · {n.phone}</a>
+          <a class="btn btn-dark" href={site.phoneHref}>Call the team · {site.phone}</a>
           <a class="btn" href={`mailto:${n.email}`} style="border:1.5px solid var(--blue-deep);color:var(--blue-deep)">{n.email}</a>
         </div>
       </aside>
@@ -69,7 +69,7 @@ const people = [j, n].map((p) => ({ '@context': 'https://schema.org', '@type': '
       <div class="stats three">
         <div class="stat"><b>$100M+</b><span>in homes sold</span></div>
         <div class="stat"><b>8,543</b><span>average views per listing</span></div>
-        <div class="stat"><b>7 yrs</b><span>of mortgage experience on the team</span></div>
+        <div class="stat"><b>10+ yrs</b><span>of mortgage and real estate experience</span></div>
       </div>
       <h2 class="h h2" style="margin-top:56px"><span class="line">Clients on working</span><br /><span class="hl">with both of us</span></h2>
       <div class="grid grid-3 rail" style="margin-top:24px">

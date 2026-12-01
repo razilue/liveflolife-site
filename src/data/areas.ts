@@ -4,16 +4,16 @@ export type Area = {
   tag: string;
   line: string;
   intro: string;
-  justin?: boolean;
+  justin?: boolean; // our hometown (Osceola County)
 };
 
 export const areas: Area[] = [
   {
     slug: 'kissimmee',
     name: 'Kissimmee',
-    tag: 'Justin’s hometown',
-    line: 'Where Justin grew up. Lakefront living and family neighborhoods.',
-    intro: 'Justin was born here and went to school in Kissimmee and St. Cloud. Lakefront living on Lake Toho and established family neighborhoods.',
+    tag: 'Our hometown',
+    line: 'Where we grew up. Lakefront living and family neighborhoods.',
+    intro: 'Where we grew up. Lakefront living on Lake Toho and family neighborhoods, right in the heart of Osceola County.',
     justin: true,
   },
   {
@@ -21,7 +21,7 @@ export const areas: Area[] = [
     name: 'St. Cloud',
     tag: 'East Lake Toho',
     line: 'Small-town feel on the shore of East Lake Toho.',
-    intro: 'A small-town feel on the south shore of East Lake Toho. Justin went to school here too, and many of our clients’ homes are here.',
+    intro: 'A small-town feel on the south shore of East Lake Toho, in Osceola County where we grew up. Many of our clients’ homes are here.',
   },
   {
     slug: 'orlando',

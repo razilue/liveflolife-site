@@ -6,9 +6,10 @@ export const site = {
   team: 'The Shrouder Brothers',
   fullName: 'LiveFloLife — The Shrouder Brothers',
   tagline: 'Central Florida real estate',
-  phone: '(407) 803-4049',
-  phoneHref: 'tel:+14078034049',
-  smsHref: 'sms:+14078034049',
+  // Main number is Justin's line.
+  phone: '407-690-4917',
+  phoneHref: 'tel:+14076904917',
+  smsHref: 'sms:+14076904917',
   email: 'homes@liveflolife.com',
   brokerage: 'Avanti Way Realty', // may need to become "Avanti Way Realty LLC" — confirm with Avanti
   office: {
@@ -31,8 +32,9 @@ export const site = {
       short: 'Nick',
       title: 'Sales Associate',
       license: 'SL3325360',
-      phone: '(407) 803-4049',
-      phoneHref: 'tel:+14078034049',
+      // Nick is reached through the main (Justin's) line or his email.
+      phone: '407-690-4917',
+      phoneHref: 'tel:+14076904917',
       email: 'nicholas@liveflolife.com',
     },
   },

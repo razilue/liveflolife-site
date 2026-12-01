@@ -13,11 +13,11 @@ export const GET: APIRoute = ({ site: siteUrl }) => {
 ## Key facts
 - Team: ${j.name} (${j.title}, FL Lic. #${j.license}) and ${n.name} (${n.title}, FL Lic. #${n.license})
 - Brokerage: ${site.brokerage}, ${officeLine}
-- Phone: ${site.phone} · Justin direct: ${j.phone}
+- Phone (call or text): ${site.phone}
 - Email: ${site.email}
 - Rating: ${site.rating.value.toFixed(1)} out of 5 from ${site.rating.count} reviews on RateMyAgent
 - Track record: over $100M in homes sold; listings average 8,543 views
-- Areas served: ${areas.map((a) => a.name).join(', ')} (Central Florida)
+- Areas served: ${areas.map((a) => a.name).join(', ')} and the rest of Central Florida; nationwide referral network of agents
 
 ## Pages
 - [Home](${link('/')})

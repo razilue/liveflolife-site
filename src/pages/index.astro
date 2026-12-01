@@ -4,6 +4,7 @@ import VideoCard from '../components/VideoCard.astro';
 import ReviewCard from '../components/ReviewCard.astro';
 import LeadForm from '../components/LeadForm.astro';
 import Faq from '../components/Faq.astro';
+import { faqAreas, faqSearch, faqBrokerage, faqLd } from '../data/faqs';
 import Icon from '../components/Icon.astro';
 import { site } from '../config/site';
 import { areas } from '../data/areas';
@@ -15,22 +16,22 @@ const justin = videos.find((v) => v.id === 'justin-1')!;
 const nick = videos.find((v) => v.id === 'nick-1')!;
 const homeReviews = [featured[0], featured[4], featured[7]]; // a seller, both brothers, a first-time buyer
 const faqs = [
-  { q: 'Which areas do the Shrouder Brothers serve?', a: 'Kissimmee, St. Cloud, Orlando, Lake Nona, Winter Garden and Clermont — and the rest of Central Florida.' },
-  { q: 'Do you have a home search on your site?', a: 'No. Browse on whichever site you like, then send us the homes that catch your eye. We’ll tell you what we know, set up tours and help you decide.' },
+  faqAreas,
+  faqSearch,
   { q: 'How do I find out what my home is worth?', a: 'Request a home value and we’ll put together a personal report for your home — never an instant, automated estimate.' },
-  { q: 'Who is your brokerage?', a: `${site.brokerage}, 7726 Winegard Road, Orlando, FL 32809.` },
+  faqBrokerage,
 ];
-const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+const faqJsonLd = faqLd(faqs);
 const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'LiveFloLife', url: new URL(u('/'), Astro.site).href };
 ---
-<Base title="LiveFloLife | The Shrouder Brothers — Central Florida Real Estate" description="Justin and Nick Shrouder, born and raised in Florida, help people buy and sell homes across Central Florida. 5.0 stars from 40 reviews on RateMyAgent." active="home" jsonld={[siteLd, faqLd]}>
+<Base title="LiveFloLife | The Shrouder Brothers — Central Florida Real Estate" description="Justin and Nick Shrouder grew up in Osceola County and help people buy and sell homes across Central Florida. 5.0 stars from 40 reviews on RateMyAgent." active="home" jsonld={[siteLd, faqJsonLd]}>
 
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
         <p class="eyebrow">The Shrouder Brothers · Central Florida</p>
         <h1 class="h h1" style="margin-top:16px"><span class="line">Born here.</span><br /><span class="line">Still here.</span><br /><span class="hl">Ready when you are.</span></h1>
-        <p class="lede">Justin and Nick were born and raised in Florida, and still live and breathe Central Florida. We help people buy and sell homes across Central Florida — and you can always reach one of us directly.</p>
+        <p class="lede">Justin and Nick grew up in Osceola County and still live and breathe Central Florida. We help people buy and sell homes across Central Florida — and you can always reach one of us directly.</p>
         <div class="btn-row">
           <a class="btn btn-accent" href={u('/contact/')}>Work with us</a>
           <a class="btn btn-ghost" href={u('/home-valuation/')}>Get a home value</a>
@@ -52,7 +53,7 @@ const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Li
         <div class="stat"><b>$100M+</b><span>in homes sold</span></div>
         <div class="stat"><b>5.0<svg class="star-inline" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></b><span>from {site.rating.count} reviews on RateMyAgent</span></div>
         <div class="stat"><b>8,543</b><span>average views per listing</span></div>
-        <div class="stat"><b>6</b><span>Central Florida communities</span></div>
+        <div class="stat"><b>Endless</b><span>Central Florida communities</span></div>
       </div>
     </div>
   </section>
@@ -66,13 +67,13 @@ const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Li
         <div class="grid grid-2" style="margin-top:28px">
           <article class="card-white">
             <h3 class="h h3">Justin Shrouder</h3>
-            <p style="margin:10px 0 0;color:var(--ink-2)">Born in Kissimmee, schooled in Kissimmee and St. Cloud. Seven years as a mortgage professional before becoming a REALTOR®.</p>
+            <p style="margin:10px 0 0;color:var(--ink-2)">Born, raised, and now raising a family in Osceola County. Over a decade of mortgage and real estate experience, stays active in his community and local real estate board, and always up for exploring a new corner of Central Florida.</p>
             <div class="person-actions"><a class="pill solid" href={site.people.justin.phoneHref}><Icon name="phone" />Call Justin</a><a class="pill" href={u('/about/#justin')}><Icon name="play" />His videos</a></div>
           </article>
           <article class="card-white">
             <h3 class="h h3">Nicholas Shrouder</h3>
-            <p style="margin:10px 0 0;color:var(--ink-2)">Born and raised in Florida, High Point University grad. Bought and sold his own homes in his twenties and still owns rental property.</p>
-            <div class="person-actions"><a class="pill solid" href={site.people.nick.phoneHref}><Icon name="phone" />Call Nick</a><a class="pill" href={u('/about/#nick')}><Icon name="play" />His videos</a></div>
+            <p style="margin:10px 0 0;color:var(--ink-2)">Grew up in Osceola County, preschool through high school. From standout high school athlete to serving on the local real estate board and roles at the state and national levels.</p>
+            <div class="person-actions"><a class="pill solid" href={`mailto:${site.people.nick.email}`}><Icon name="mail" />Email Nick</a><a class="pill" href={u('/about/#nick')}><Icon name="play" />His videos</a></div>
           </article>
         </div>
       </div>
@@ -91,7 +92,7 @@ const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Li
             <li><span class="n">01</span>A call about what you need, your timing and budget</li>
             <li><span class="n">02</span>Local tours and honest takes on each neighborhood</li>
             <li><span class="n">03</span>Offer strategy, inspections and negotiation</li>
-            <li><span class="n">04</span>Our lender, inspector and vendor list, through closing</li>
+            <li><span class="n">04</span>Access to our trusted team of lenders, inspectors, title companies, and transaction coordinators through closing</li>
           </ol>
           <a class="btn btn-ghost" href={u('/buyers/')} style="align-self:flex-start;margin-top:auto">Start a conversation</a>
         </div>
@@ -154,8 +155,7 @@ const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Li
         <h2 class="h h2"><span class="line">Let’s talk about</span><br /><span class="hl">your move.</span></h2>
         <p class="lede">Call, text or send a note. Selling? Ask for a home value and we’ll put together a personal report — no instant guesses.</p>
         <div class="contact-lines" style="display:flex;flex-direction:column;gap:2px;margin-top:20px;font-size:17px;font-weight:600">
-          <a class="tap" href={site.phoneHref} style="color:#fff;text-decoration:none">Main · {site.phone}</a>
-          <a class="tap" href={site.people.justin.phoneHref} style="color:#fff;text-decoration:none">Justin direct · {site.people.justin.phone}</a>
+          <a class="tap" href={site.phoneHref} style="color:#fff;text-decoration:none">Call or text · {site.phone}</a>
           <a class="tap" href={`mailto:${site.email}`}>{site.email}</a>
         </div>
       </div>

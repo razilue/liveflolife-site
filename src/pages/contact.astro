@@ -6,17 +6,16 @@ import { media } from '../lib/url';
 const j = site.people.justin, n = site.people.nick;
 const tile = 'display:flex;flex-direction:column;gap:4px;text-decoration:none;color:#fff;min-height:120px';
 ---
-<Base title="Contact the Shrouder Brothers | LiveFloLife, Central Florida" description="Call, text or message Justin and Nick Shrouder. Main line (407) 803-4049, homes@liveflolife.com." active="contact" cta={false} breadcrumb={[{ name: 'Contact', path: '/contact/' }]}>
+<Base title="Contact the Shrouder Brothers | LiveFloLife, Central Florida" description="Call, text or message Justin and Nick Shrouder. Call or text 407-690-4917, or email homes@liveflolife.com." active="contact" cta={false} breadcrumb={[{ name: 'Contact', path: '/contact/' }]}>
   <section class="hero">
     <div class="wrap">
       <p class="eyebrow">Contact</p>
       <h1 class="h h1" style="margin-top:16px"><span class="line">Let’s talk about</span><br /><span class="hl">your move.</span></h1>
       <p class="lede">Call, text or send a note — it reaches Justin and Nick directly, not a call center.</p>
       <div class="tiles" style="margin-top:32px">
-        <a class="card" href={site.phoneHref} style={tile}><span class="eyebrow plain">Call the team</span><span class="h h3">{site.phone}</span><span class="muted" style="font-size:14px">Main line · Nick</span></a>
+        <a class="card" href={site.phoneHref} style={tile}><span class="eyebrow plain">Call the team</span><span class="h h3">{site.phone}</span><span class="muted" style="font-size:14px">Justin answers · Nick too</span></a>
         <a class="card" href={site.smsHref} style={tile}><span class="eyebrow plain">Text us</span><span class="h h3">{site.phone}</span><span class="muted" style="font-size:14px">Quick question? Text works.</span></a>
-        <a class="card wide" href={j.phoneHref} style={tile}><span class="eyebrow plain">Justin direct</span><span class="h h3">{j.phone}</span><span class="muted" style="font-size:14px">{j.email}</span></a>
-        <a class="card wide" href={`mailto:${site.email}`} style={tile}><span class="eyebrow plain">Email</span><span class="h h3 no-caps" style="word-break:break-word;font-size:22px">{site.email}</span><span class="muted" style="font-size:14px">Nick: {n.email}</span></a>
+        <a class="card wide" href={`mailto:${site.email}`} style={tile}><span class="eyebrow plain">Email</span><span class="h h3 no-caps" style="word-break:break-word;font-size:22px">{site.email}</span><span class="muted" style="font-size:14px">Our shared inbox — both brothers see it.</span></a>
       </div>
     </div>
   </section>

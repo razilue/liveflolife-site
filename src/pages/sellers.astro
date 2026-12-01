@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import VideoCard from '../components/VideoCard.astro';
 import ReviewCard from '../components/ReviewCard.astro';
 import Faq from '../components/Faq.astro';
+import { faqAreas, faqSearch, faqBrokerage, faqLd } from '../data/faqs';
 import { site } from '../config/site';
 import { videos } from '../data/videos';
 import { sellerReviews } from '../data/reviews';
@@ -14,11 +15,11 @@ const faqs = [
   { q: 'How do you work out what my home is worth?', a: 'We put together a personal report for your home and walk you through it. There’s no instant, automated price.' },
   { q: 'How do you market a listing?', a: 'Professional photos, video and marketing built to get your home in front of as many buyers as possible — our listings average 8,543 views.' },
   { q: 'Can you help if I’m selling from out of state?', a: 'Yes. Several of our sellers handled the whole sale remotely, with forms and signing done online.' },
-  { q: 'Who is your brokerage?', a: `${site.brokerage}, 7726 Winegard Road, Orlando, FL 32809.` },
+  faqBrokerage,
 ];
-const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+const faqJsonLd = faqLd(faqs);
 ---
-<Base title="Sell Your Central Florida Home | LiveFloLife" description="Sell your home in St. Cloud, Kissimmee, Orlando and across Central Florida. A personal home-value report, marketing that gets seen, and two brothers who answer the phone." active="sellers" jsonld={[faqLd]} breadcrumb={[{ name: 'Sellers', path: '/sellers/' }]}>
+<Base title="Sell Your Central Florida Home | LiveFloLife" description="Sell your home in St. Cloud, Kissimmee, Orlando and across Central Florida. A personal home-value report, marketing that gets seen, and two brothers who answer the phone." active="sellers" jsonld={[faqJsonLd]} breadcrumb={[{ name: 'Sellers', path: '/sellers/' }]}>
 
   <section class="hero">
     <div class="wrap hero-grid">

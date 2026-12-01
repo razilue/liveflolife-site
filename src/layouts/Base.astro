@@ -34,14 +34,14 @@ const team = {
   url: abs('/'),
   image: ogImage,
   logo: new URL(media('img/logo-lockup.png'), Astro.site).href,
-  telephone: '+1-407-803-4049',
+  telephone: '+1-407-690-4917',
   email: site.email,
   address: { '@type': 'PostalAddress', streetAddress: site.office.street, addressLocality: site.office.city, addressRegion: site.office.region, postalCode: site.office.postal, addressCountry: 'US' },
   areaServed: areas.map((a) => ({ '@type': 'City', name: `${a.name}, FL` })),
   parentOrganization: { '@type': 'RealEstateAgent', name: site.brokerage },
   employee: [
     { '@type': 'Person', name: site.people.justin.name, jobTitle: site.people.justin.title, telephone: '+1-407-690-4917', email: site.people.justin.email },
-    { '@type': 'Person', name: site.people.nick.name, jobTitle: site.people.nick.title, telephone: '+1-407-803-4049', email: site.people.nick.email },
+    { '@type': 'Person', name: site.people.nick.name, jobTitle: site.people.nick.title, email: site.people.nick.email },
   ],
   aggregateRating: { '@type': 'AggregateRating', ratingValue: site.rating.value, reviewCount: site.rating.count, bestRating: 5 },
   sameAs: [site.social.facebook, site.social.instagram, site.social.youtube, site.social.ratemyagent],
@@ -189,7 +189,7 @@ const blocks = [team, ...(crumbs ? [crumbs] : []), ...jsonld];
         const panel = document.createElement('div');
         panel.className = 'form-success';
         panel.setAttribute('role', 'status');
-        panel.innerHTML = `<span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><h3 class="h h3"></h3><p></p><a class="btn btn-ghost" href="tel:+14078034049" style="align-self:flex-start">Call (407) 803-4049</a>`;
+        panel.innerHTML = `<span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><h3 class="h h3"></h3><p></p><a class="btn btn-ghost" href="tel:+14076904917" style="align-self:flex-start">Call 407-690-4917</a>`;
         panel.querySelector('h3')!.textContent = title;
         panel.querySelector('p')!.textContent = text;
         [...form.children].forEach((c) => { if (!(c as HTMLElement).classList.contains('h')) (c as HTMLElement).hidden = true; });
@@ -217,7 +217,7 @@ const blocks = [team, ...(crumbs ? [crumbs] : []), ...jsonld];
             if (!r.ok) throw new Error(String(r.status));
             success('Message sent.', 'Thanks — Justin or Nick will be in touch shortly.');
           } catch {
-            say('Something went wrong sending that. Please call or text (407) 803-4049.', false);
+            say('Something went wrong sending that. Please call or text 407-690-4917.', false);
           } finally {
             submitBtn?.removeAttribute('aria-busy');
             if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = submitBtn.dataset.label || 'Send'; }

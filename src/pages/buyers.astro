@@ -4,6 +4,7 @@ import VideoCard from '../components/VideoCard.astro';
 import ReviewCard from '../components/ReviewCard.astro';
 import LeadForm from '../components/LeadForm.astro';
 import Faq from '../components/Faq.astro';
+import { faqAreas, faqSearch, faqBrokerage, faqLd } from '../data/faqs';
 import Icon from '../components/Icon.astro';
 import { site } from '../config/site';
 import { areas } from '../data/areas';
@@ -14,21 +15,21 @@ import { u } from '../lib/url';
 const clip = videos.find((v) => v.id === 'justin-3')!;
 const picks = [buyerReviews[0], buyerReviews[1], buyerReviews.find((r) => r.headline.startsWith('Wonderful 1st'))!];
 const faqs = [
-  { q: 'Do you have a home search on your site?', a: 'No. Browse on whichever site you like, then send us the homes that catch your eye. We’ll tell you what we know, set up tours and help you decide.' },
-  { q: 'Which areas do you cover?', a: 'Kissimmee, St. Cloud, Orlando, Lake Nona, Winter Garden and Clermont — and the rest of Central Florida.' },
+  faqSearch,
+  faqAreas,
   { q: 'Do you work with first-time buyers?', a: 'Yes — many of our reviews are from first-time buyers. We walk you through each step, from pre-approval to closing.' },
-  { q: 'Who is your brokerage?', a: `${site.brokerage}, 7726 Winegard Road, Orlando, FL 32809.` },
+  faqBrokerage,
 ];
-const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+const faqJsonLd = faqLd(faqs);
 ---
-<Base title="Buying a Home in Central Florida | The Shrouder Brothers, LiveFloLife" description="Buy a home in Kissimmee, St. Cloud, Orlando and across Central Florida with two brothers who grew up here. Tours, offers, negotiation and closing." active="buyers" jsonld={[faqLd]} breadcrumb={[{ name: 'Buyers', path: '/buyers/' }]}>
+<Base title="Buying a Home in Central Florida | The Shrouder Brothers, LiveFloLife" description="Buy a home in Kissimmee, St. Cloud, Orlando and across Central Florida with two brothers who grew up here. Tours, offers, negotiation and closing." active="buyers" jsonld={[faqJsonLd]} breadcrumb={[{ name: 'Buyers', path: '/buyers/' }]}>
 
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
         <p class="eyebrow">Buying in Central Florida</p>
         <h1 class="h h1" style="margin-top:16px"><span class="line">Find the right</span><br /><span class="hl">place to land.</span></h1>
-        <p class="lede">Browse listings wherever you like. Bring them to us for the parts an app can’t do — and work with two brothers who grew up here.</p>
+        <p class="lede">Browse listings wherever you like. Bring them to us for the parts an app can’t do — and work with two brothers who grew up in Osceola County.</p>
         <div class="btn-row">
           <a class="btn btn-accent" href="#buyer-form">Tell us what you’re looking for</a>
           <a class="btn btn-ghost" href={site.phoneHref}>Call {site.phone}</a>
@@ -69,7 +70,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
         <li class="card"><span class="h" style="font-size:38px;color:var(--blue)">01</span><h3 class="h h3" style="margin-top:8px">A real conversation</h3><p style="margin:8px 0 0;color:var(--text-dark-2)">What you need, your timing and your budget — and whether you’re pre-approved yet.</p></li>
         <li class="card"><span class="h" style="font-size:38px;color:var(--blue)">02</span><h3 class="h h3" style="margin-top:8px">Tours and honest takes</h3><p style="margin:8px 0 0;color:var(--text-dark-2)">We walk the homes and the neighborhoods with you.</p></li>
         <li class="card"><span class="h" style="font-size:38px;color:var(--blue)">03</span><h3 class="h h3" style="margin-top:8px">Offer and negotiation</h3><p style="margin:8px 0 0;color:var(--text-dark-2)">Strategy, contingencies, inspections and repair requests.</p></li>
-        <li class="card-blue"><span class="h" style="font-size:38px;color:#DCEBF4">04</span><h3 class="h h3" style="margin-top:8px">To the closing table</h3><p style="margin:8px 0 0">Our lender, inspector and vendor list, start to finish.</p></li>
+        <li class="card-blue"><span class="h" style="font-size:38px;color:#DCEBF4">04</span><h3 class="h h3" style="margin-top:8px">To the closing table</h3><p style="margin:8px 0 0">Access to our trusted team of lenders, inspectors, title companies, and transaction coordinators through closing.</p></li>
       </ol>
       <div class="chips" style="margin-top:32px;align-items:center">
         <span style="color:var(--blue-tint);font-weight:600;margin-right:4px">Where we buy:</span>
