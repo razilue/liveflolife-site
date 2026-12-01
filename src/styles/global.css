@@ -448,3 +448,26 @@ a.card:hover { border-color: var(--blue); }
   .card-white .h3 { font-size: 28px; }
 }
 @media (min-width: 1024px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Brokerage mark (Avanti Way) to the left of the LiveFloLife lockup */
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.avanti-badge { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 4px; border-radius: 10px; background: #FFFFFF; }
+.avanti-badge img { width: 100%; height: 100%; object-fit: contain; }
+.brand .logo { padding-left: 10px; border-left: 1px solid rgba(104, 155, 184, .35); }
+@media (max-width: 359px) { .avanti-badge { width: 38px; height: 38px; } .site-header .logo img { height: 30px; } }
+@media (min-width: 1024px) {
+  .brand { gap: 14px; }
+  .avanti-badge { width: 54px; height: 54px; padding: 5px; border-radius: 12px; }
+  .brand .logo { padding-left: 14px; }
+}
+/* Small laptops / iPad landscape: keep the header on one row */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .site-header nav.desktop { gap: 2px 14px; }
+  .site-header nav.desktop a { font-size: 14px; }
+  .site-header .logo img { height: 38px; }
+  .avanti-badge { width: 46px; height: 46px; }
+  .brand { gap: 10px; }
+  .brand .logo { padding-left: 10px; }
+  .site-header .hdr-contact { gap: 12px; }
+  .site-header .hdr-contact .btn { padding: 0 16px; font-size: 15px; }
+}

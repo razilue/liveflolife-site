@@ -15,9 +15,12 @@ const links = [
 ---
 <header class="site-header">
   <div class="wrap bar">
-    <a class="logo" href={u('/')} aria-label="LiveFloLife home">
-      <img src={media('img/logo-lockup.png')} alt="LiveFloLife, powered by Avanti Way" width="932" height="268" />
-    </a>
+    <div class="brand">
+      <span class="avanti-badge"><img src={media('img/avanti-way.png')} alt="Avanti Way Realty" width="350" height="315" /></span>
+      <a class="logo" href={u('/')} aria-label="LiveFloLife home">
+        <img src={media('img/logo-lockup.png')} alt="LiveFloLife, powered by Avanti Way" width="932" height="268" />
+      </a>
+    </div>
     <nav class="desktop" aria-label="Main">
       {links.map((l) => <a href={l.href} aria-current={active === l.id ? 'page' : undefined}>{l.label}</a>)}
     </nav>
