@@ -1,7 +1,7 @@
 ---
 // Old URLs from the previous site. Static hosts like GitHub Pages can't send
 // real 301s, so each gets a tiny redirect page. On Cloudflare Pages the
-// public/_redirects file sends proper 301s instead.
+// vercel.json sends proper 301s instead.
 import { u } from '../lib/url';
 
 export function getStaticPaths() {
