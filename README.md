@@ -37,7 +37,9 @@ Every form goes to the shared inbox, homes@liveflolife.com.
 ## Deploy
 
 ### GitHub Pages (preview)
-Every push to `main` builds and deploys through `.github/workflows/deploy.yml`. To add a form backend, set `PUBLIC_FORM_ENDPOINT` under the repo's Settings → Secrets and variables → Actions → Variables.
+Run `./scripts/deploy-preview.sh`. It builds with the `/liveflolife-site` base path and pushes the
+built files to the `gh-pages` branch, plus a `vercel.json` that stops Vercel from trying to build
+that branch (it has no `package.json`). `main`'s `vercel.json` also turns off Vercel for `gh-pages`.
 
 ### Production (liveflolife.com) — Vercel
 Vercel project `liveflolife-site` is connected to this repo: every push to `main` deploys.
