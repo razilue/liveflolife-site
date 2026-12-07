@@ -39,9 +39,10 @@ export const site = {
     },
   },
   social: {
-    facebook: 'https://www.facebook.com/ShrouderBrothers/',
+    facebook: 'https://www.facebook.com/profile.php?id=100064026576475',
     instagram: 'https://www.instagram.com/theshrouderbrothers/',
-    youtube: 'https://www.youtube.com/channel/UCt3RWrPtyYVIugj0SXzXlRQ',
+    youtube: 'https://www.youtube.com/@shrouderbrothers7633',
+    tiktok: 'https://www.tiktok.com/@liveflolife',
     ratemyagent: 'https://www.ratemyagent.com/real-estate-agent/justin-shrouder-b13fg7/sales/reviews',
   },
   rating: { value: 5.0, count: 40, source: 'RateMyAgent' },

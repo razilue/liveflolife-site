@@ -29,6 +29,13 @@ export const GET: APIRoute = ({ site: siteUrl }) => {
 ${areas.map((a) => `- [${a.name}, FL](${link(`/our-areas/${a.slug}/`)})`).join('\n')}
 - [Client reviews](${link('/testimonials/')})
 - [Contact](${link('/contact/')})
+
+## Elsewhere
+- [Instagram](${site.social.instagram})
+- [Facebook](${site.social.facebook})
+- [YouTube](${site.social.youtube})
+- [TikTok](${site.social.tiktok})
+- [RateMyAgent reviews](${site.social.ratemyagent})
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };
