@@ -20,8 +20,9 @@ interface Props {
   cta?: false | { title?: string; text?: string };
   jsonld?: object[];
   breadcrumb?: { name: string; path: string }[];
+  noindex?: boolean;
 }
-const { title, description, active, cta = {}, jsonld = [], breadcrumb } = Astro.props;
+const { title, description, active, cta = {}, jsonld = [], breadcrumb, noindex } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(media('img/bros.jpg'), Astro.site).href;
 const abs = (p: string) => new URL(u(p), Astro.site).href;
@@ -60,7 +61,7 @@ const blocks = [team, ...(crumbs ? [crumbs] : []), ...jsonld];
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <link rel="canonical" href={canonical} />
+  {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
   <meta name="theme-color" content="#0E1027" />
   <meta name="format-detection" content="telephone=yes" />
   <link rel="icon" type="image/png" href={u('/favicon.png')} />
