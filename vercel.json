@@ -26,6 +26,11 @@
   ],
   "redirects": [
     {
+      "source": "/properties/",
+      "destination": "/buyers/",
+      "permanent": true
+    },
+    {
       "source": "/properties/(.+)",
       "destination": "/buyers/",
       "permanent": true
