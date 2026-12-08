@@ -50,8 +50,9 @@ export const site = {
   //  - PUBLIC_WEB3FORMS_KEY (access key from web3forms.com, issued to the inbox) → emailed directly; or
   //  - PUBLIC_FORM_ENDPOINT (e.g. a Formspree URL) → POSTed there; otherwise
   //  - the visitor's email app opens with the message filled in.
-  web3formsKey: import.meta.env.PUBLIC_WEB3FORMS_KEY || '',
-  formEndpoint: import.meta.env.PUBLIC_WEB3FORMS_KEY ? 'https://api.web3forms.com/submit' : (import.meta.env.PUBLIC_FORM_ENDPOINT || ''),
+  // Web3Forms keys are public by design (they ship in the page HTML) and only email the inbox they were issued to.
+  web3formsKey: import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '06cfc6c9-7f9a-46e0-a91b-81855c2d6c7d',
+  get formEndpoint() { return this.web3formsKey ? 'https://api.web3forms.com/submit' : (import.meta.env.PUBLIC_FORM_ENDPOINT || ''); },
   year: 2026,
 };
 
