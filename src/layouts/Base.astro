@@ -210,6 +210,16 @@ const blocks = [team, ...(crumbs ? [crumbs] : []), ...jsonld];
         const payload: Record<string, string> = { ...data, source_page: location.pathname };
         delete payload.company;
         const endpoint = form.dataset.endpoint;
+        if (form.dataset.key) {
+          // Web3Forms: emails the submission to the inbox the key was issued to.
+          Object.assign(payload, {
+            access_key: form.dataset.key,
+            subject: `Website enquiry — ${data.intent || 'General'} — ${data.name}`,
+            from_name: 'LiveFloLife website',
+            ...(data.email?.trim() ? { replyto: data.email.trim() } : {}),
+          });
+          delete payload.consent;
+        }
         if (endpoint) {
           submitBtn?.setAttribute('aria-busy', 'true');
           if (submitBtn) { submitBtn.disabled = true; submitBtn.dataset.label = submitBtn.textContent || ''; submitBtn.textContent = 'Sending…'; }

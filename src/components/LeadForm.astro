@@ -12,7 +12,7 @@ const intents = variant === 'area'
   ? [`Buy in ${area}`, `Sell in ${area}`, 'Buy and sell', 'Something else']
   : ['Sell — get a home value', 'Buy', 'Buy and sell', 'Something else'];
 ---
-<form class:list={['form', { 'on-light': onLight }]} id={id} data-lead-form data-endpoint={site.formEndpoint} data-to={site.email} data-variant={variant} novalidate>
+<form class:list={['form', { 'on-light': onLight }]} id={id} data-lead-form data-endpoint={site.formEndpoint} data-key={site.web3formsKey || undefined} data-to={site.email} data-variant={variant} novalidate>
   {title && <h2 class="h h3 span-2">{title}</h2>}
   {variant === 'valuation' && (
     <label class="field span-2"><span>Property address<span class="req" aria-hidden="true">*</span></span><input type="text" name="address" autocomplete="street-address" required /></label>

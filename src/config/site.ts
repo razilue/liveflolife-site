@@ -46,9 +46,12 @@ export const site = {
     ratemyagent: 'https://www.ratemyagent.com/real-estate-agent/justin-shrouder-b13fg7/sales/reviews',
   },
   rating: { value: 5.0, count: 40, source: 'RateMyAgent' },
-  // Optional: a form backend URL (Formspree, Cloudflare function, etc.).
-  // When empty, the forms fall back to opening the visitor's email app.
-  formEndpoint: import.meta.env.PUBLIC_FORM_ENDPOINT || '',
+  // How form submissions reach homes@liveflolife.com:
+  //  - PUBLIC_WEB3FORMS_KEY (access key from web3forms.com, issued to the inbox) → emailed directly; or
+  //  - PUBLIC_FORM_ENDPOINT (e.g. a Formspree URL) → POSTed there; otherwise
+  //  - the visitor's email app opens with the message filled in.
+  web3formsKey: import.meta.env.PUBLIC_WEB3FORMS_KEY || '',
+  formEndpoint: import.meta.env.PUBLIC_WEB3FORMS_KEY ? 'https://api.web3forms.com/submit' : (import.meta.env.PUBLIC_FORM_ENDPOINT || ''),
   year: 2026,
 };
 
